@@ -51,6 +51,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Dejar caer la cadera o abrir los codos a 90° en forma de T.",
     svgPosture: "incline-pushup",
+    defaultImage: "/src/assets/images/ex_incline_pushup_1797534926058.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit athlete performing an incline push-up with hands placed on a minimalist matte black low gym box, body in a straight diagonal line, elbows tucked at 45 degrees. Anatomical burnt-orange emphasis on chest and triceps. ${BASE_STYLE}`,
   },
   {
@@ -121,6 +122,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Abrir demasiado los codos sobrecargando muñecas y hombros.",
     svgPosture: "pushup",
+    defaultImage: "/src/assets/images/ex_diamond_pushup_1797534928125.jpg",
     nanoBananaPrompt: `Front-three-quarter view of a fit calisthenics athlete performing a diamond close-grip push-up on a dark mat with thumbs and index fingers touching under chest, elbows close to ribs. Anatomical burnt-orange emphasis on triceps and inner chest. ${BASE_STYLE}`,
   },
   {
@@ -191,6 +193,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Flexionar el brazo de apoyo externo quitándole carga al brazo principal.",
     svgPosture: "pushup",
+    defaultImage: "/src/assets/images/ex_archer_pushup_1797534928708.jpg",
     nanoBananaPrompt: `Front three-quarter view of an advanced calisthenics athlete performing an archer push-up on a dark studio mat, shifting weight over one bent arm while the opposite arm extends straight out laterally. Anatomical burnt-orange emphasis on working pectoral and tricep. ${BASE_STYLE}`,
   },
   {
@@ -381,6 +384,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Arquear la espalda baja en 'banana' o doblar los codos.",
     svgPosture: "handstand",
+    defaultImage: "/src/assets/images/ex_wall_handstand_1797534927982.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit athlete holding a straight chest-to-wall handstand next to a clean minimalist concrete wall, toes lightly touching wall, arms fully locked and stacked shoulders. Anatomical burnt-orange emphasis on shoulders, traps, and core. ${BASE_STYLE}`,
   },
   {
@@ -525,6 +529,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Colgarse solo con la punta de los dedos o doblar los codos.",
     svgPosture: "pullup",
+    defaultImage: "/src/assets/images/ex_dead_hang_1797536135036.jpg",
     nanoBananaPrompt: `Rear three-quarter view of a fit calisthenics athlete hanging with straight arms from a minimalist matte black high steel pull-up bar performing a strict dead hang, legs straight together, engaged grip. Anatomical burnt-orange emphasis on forearms, grip, and lats. ${BASE_STYLE}`,
   },
   {
@@ -734,6 +739,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Dejar caer la cadera convirtiendo el movimiento en una dominada diagonal.",
     svgPosture: "front-lever",
+    defaultImage: "/src/assets/images/ex_front_lever_1797536133946.jpg",
     nanoBananaPrompt: `Side profile view of an elite calisthenics athlete performing a horizontal Front Lever Pull-up on a matte black steel pull-up bar, entire body rigid and parallel to the floor while pulling torso upward toward the bar. Anatomical burnt-orange emphasis on lats, upper back, and core. ${BASE_STYLE}`,
   },
 
@@ -784,6 +790,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Colapsar las rodillas hacia adentro (valgo) o despegar talones.",
     svgPosture: "squat",
+    defaultImage: "/src/assets/images/ex_bodyweight_squat_1797534932123.jpg",
     nanoBananaPrompt: `Front-three-quarter view of a fit athlete performing a deep bodyweight air squat below parallel with arms extended forward for balance, straight torso, heels flat on ground. Anatomical burnt-orange emphasis on quadriceps and glutes. ${BASE_STYLE}`,
   },
   {
@@ -807,6 +814,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Golpear la rodilla trasera contra el piso o inclinarse demasiado adelante.",
     svgPosture: "lunge",
+    defaultImage: "/src/assets/images/ex_static_lunges_1797536136522.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit calisthenics athlete in the bottom position of a bodyweight static lunge on a dark studio mat, front and rear knees at 90 degrees, upright torso, hands on hips. Anatomical burnt-orange emphasis on front quadricep and glute. ${BASE_STYLE}`,
   },
   {
@@ -830,6 +838,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Colocar el pie delantero demasiado cerca del banco levantando el talón.",
     svgPosture: "lunge",
+    defaultImage: "/src/assets/images/ex_bulgarian_squat_1797536138003.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit calisthenics athlete performing a bodyweight Bulgarian split squat with rear foot elevated on a matte black box, deep controlled knee bend, balanced athletic torso. Anatomical burnt-orange emphasis on front quadricep and glute. ${BASE_STYLE}`,
   },
   {
@@ -1043,6 +1052,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Hundir la zona lumbar o levantar demasiado la cadera.",
     svgPosture: "core-hold",
+    defaultImage: "/src/assets/images/ex_abdominal_plank_1797536138438.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit calisthenics athlete holding a strict forearm abdominal plank on a dark studio mat, straight rigid body line from head to heels, tucked pelvis, elbows directly under shoulders. Anatomical burnt-orange emphasis on rectus abdominis and core. ${BASE_STYLE}`,
   },
   {
@@ -1113,6 +1123,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Subir solo las rodillas sin flexionar la pelvis ni controlar el péndulo.",
     svgPosture: "pullup",
+    defaultImage: "/src/assets/images/ex_hanging_knee_raise_1797534930578.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit calisthenics athlete hanging from a matte black steel pull-up bar performing a strict hanging knee raise, knees tucked high toward chest with curled pelvis and zero swing. Anatomical burnt-orange emphasis on abs and hip flexors. ${BASE_STYLE}`,
   },
   {
@@ -1182,6 +1193,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Usar balanceo de kipping o flexionar las rodillas al subir.",
     svgPosture: "pullup",
+    defaultImage: "/src/assets/images/ex_toes_to_bar_1797536138388.jpg",
     nanoBananaPrompt: `Side-three-quarter view of an advanced calisthenics athlete hanging from a matte black pull-up bar performing strict straight-leg toes-to-bar, ankles touching the bar with locked knees and controlled core compression. Anatomical burnt-orange emphasis on abs and hip flexors. ${BASE_STYLE}`,
   },
   {

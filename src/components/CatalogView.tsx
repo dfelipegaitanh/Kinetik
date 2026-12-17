@@ -39,6 +39,14 @@ export function CatalogView({
   const [discipline, setDiscipline] = useState<Discipline | "todas">("todas");
   const [level, setLevel] = useState<SkillLevel | "todos">("todos");
   const [track, setTrack] = useState<MovementTrack | "todos">("todos");
+  const [imageFilter, setImageFilter] = useState<"todas" | "ilustradas" | "pendientes">("todas");
+
+  const illustratedCount = useMemo(
+    () =>
+      EXERCISES.filter((e) => Boolean(customImages[e.id] || e.defaultImage)).length,
+    [customImages]
+  );
+  const pendingCount = EXERCISES.length - illustratedCount;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -46,6 +54,9 @@ export function CatalogView({
       if (discipline !== "todas" && ex.discipline !== discipline) return false;
       if (level !== "todos" && ex.level !== level) return false;
       if (track !== "todos" && ex.track !== track) return false;
+      const hasImage = Boolean(customImages[ex.id] || ex.defaultImage);
+      if (imageFilter === "ilustradas" && !hasImage) return false;
+      if (imageFilter === "pendientes" && hasImage) return false;
       if (!q) return true;
       return (
         ex.name.toLowerCase().includes(q) ||
@@ -54,30 +65,32 @@ export function CatalogView({
         ex.equipment.toLowerCase().includes(q)
       );
     });
-  }, [search, discipline, level, track]);
+  }, [search, discipline, level, track, imageFilter, customImages]);
 
-  const illustratedCount = useMemo(
-    () =>
-      EXERCISES.filter((e) => Boolean(customImages[e.id] || e.defaultImage)).length,
-    [customImages]
-  );
+  const resetFilters = () => {
+    setSearch("");
+    setDiscipline("todas");
+    setLevel("todos");
+    setTrack("todos");
+    setImageFilter("todas");
+  };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl space-y-1.5">
-          <p className="text-xs font-medium text-zinc-500">
-            Atlas completo · {EXERCISES.length} ejercicios · {illustratedCount} ilustraciones listas · 5 patrones de movimiento
+          <p className="font-mono-num text-xs font-medium text-zinc-500">
+            Atlas completo · {illustratedCount} / {EXERCISES.length} con ilustración única Nano Banana · {pendingCount} con guía visual de su patrón
           </p>
           <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
             Mapa de Progresiones y Catálogo
           </h1>
           <p className="text-sm text-zinc-600">
             En calistenia progresas cambiando palanca y dificultad: explora las 4 etapas
-            (Base → Control → Fuerza bruta → Élite) o toca{" "}
-            <span className="font-semibold text-zinc-900">Prompt</span> en cualquier
-            ejercicio para generar o subir su imagen.
+            (Base → Control → Fuerza bruta → Élite). Todos los ejercicios incluyen
+            ilustración de estudio y botón{" "}
+            <span className="font-semibold text-zinc-900">Prompt</span> para personalizarla.
           </p>
         </div>
 
@@ -169,6 +182,29 @@ export function CatalogView({
                 </option>
               ))}
             </select>
+
+            <div className="flex items-center gap-1 rounded-xl bg-zinc-200/70 p-1">
+              {(
+                [
+                  { id: "todas", label: "Todas" },
+                  { id: "ilustradas", label: `Arte único (${illustratedCount})` },
+                  { id: "pendientes", label: `Con referencia (${pendingCount})` },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setImageFilter(opt.id)}
+                  className={`min-h-[38px] rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    imageFilter === opt.id
+                      ? "bg-white text-zinc-950 shadow-xs"
+                      : "text-zinc-600 hover:text-zinc-950"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -182,12 +218,7 @@ export function CatalogView({
             </p>
             <button
               type="button"
-              onClick={() => {
-                setSearch("");
-                setDiscipline("todas");
-                setLevel("todos");
-                setTrack("todos");
-              }}
+              onClick={resetFilters}
               className="mt-3 min-h-[44px] rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800"
             >
               Limpiar filtros
@@ -293,6 +324,19 @@ export function CatalogView({
             })}
           </section>
         )
+      ) : filtered.length === 0 ? (
+        <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center">
+          <p className="text-base font-semibold text-zinc-900">
+            No hay ejercicios que coincidan con estos filtros
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-3 min-h-[44px] rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800"
+          >
+            Limpiar filtros
+          </button>
+        </div>
       ) : (
         /* 5-Pattern x 4-Level Progression Tree View */
         <section className="space-y-8">
@@ -362,15 +406,14 @@ export function CatalogView({
                                     onClick={() => onOpenExerciseDetail(ex)}
                                     className="flex w-full items-start gap-3 p-3 text-left"
                                   >
-                                    {thumb && (
-                                      <img
-                                        src={thumb}
-                                        alt={ex.name}
-                                        referrerPolicy="no-referrer"
-                                        loading="lazy"
-                                        className="h-12 w-16 shrink-0 rounded-lg border border-zinc-200/70 bg-[#F2F4F7] object-cover"
+                                    <div className="w-16 shrink-0 overflow-hidden rounded-lg border border-zinc-200/70 bg-[#F2F4F7]">
+                                      <ExerciseArtwork
+                                        exercise={ex}
+                                        customImage={customImages[ex.id]}
+                                        showPromptButton={false}
+                                        compact
                                       />
-                                    )}
+                                    </div>
                                     <div className="min-w-0 flex-1 space-y-1">
                                       <div className="flex items-center justify-between gap-1.5">
                                         <span className="text-[11px] text-zinc-500">
