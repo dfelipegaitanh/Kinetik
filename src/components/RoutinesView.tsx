@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Play, Plus, Trash2, X } from "lucide-react";
+import { ArrowRight, BookOpen, Play, Plus, Trash2, X } from "lucide-react";
 import { EXERCISE_MAP, EXERCISES } from "../data/exercises";
 import {
   ActiveWorkout,
@@ -24,6 +24,7 @@ interface RoutinesViewProps {
   customImages: Record<string, string>;
   onStartRoutine: (routine: Routine) => void;
   onResumeWorkout: () => void;
+  onGoToCatalog: () => void;
   onOpenExerciseDetail: (exercise: Exercise) => void;
   onOpenPromptModal: (exercise: Exercise) => void;
   onCreateCustomRoutine: (routine: Routine) => void;
@@ -56,6 +57,7 @@ export function RoutinesView({
   customImages,
   onStartRoutine,
   onResumeWorkout,
+  onGoToCatalog,
   onOpenExerciseDetail,
   onOpenPromptModal,
   onCreateCustomRoutine,
@@ -142,9 +144,8 @@ export function RoutinesView({
               Rutinas de Principiante a Pro
             </h1>
             <p className="text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Elige una rutina según tu disciplina y nivel. Cada ejercicio incluye guía
-              técnica, meta de dominio y prompt listo para generar o subir tu propia
-              ilustración en Nano Banana.
+              Sesiones listas para entrenar hoy según tu nivel. Cada rutina selecciona los
+              ejercicios clave del catálogo para que no tengas que planear desde cero.
             </p>
           </div>
           <button
@@ -190,6 +191,33 @@ export function RoutinesView({
             </p>
             <p className="mt-0.5 text-xs text-zinc-500">Criterio técnico cumplido</p>
           </div>
+        </div>
+
+        {/* Clear explanation: Routines (today's session) vs Full Catalog (all progressions) */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-zinc-950">
+              ¿Por qué cada rutina solo incluye 4 a 6 ejercicios?
+            </h2>
+            <p className="max-w-3xl text-xs leading-relaxed text-zinc-600 sm:text-sm">
+              Una <span className="font-semibold text-zinc-900">Rutina</span> es una sesión
+              práctica lista para completar en 35–65 min. El mapa completo con los{" "}
+              <span className="font-mono-num font-semibold text-zinc-900">{totalExercises}</span>{" "}
+              ejercicios y todas las progresiones (de Base a Élite) vive en{" "}
+              <span className="font-semibold text-zinc-900">Catálogo</span>; además puedes
+              combinar cualquiera usando «Crear rutina» o intercambiar de nivel en medio de la
+              sesión.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onGoToCatalog}
+            className="flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl border border-zinc-300 bg-[#F6F7F9] px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:border-orange-500/60 hover:bg-white hover:text-orange-700 whitespace-nowrap shrink-0 sm:self-center"
+          >
+            <BookOpen className="h-4 w-4 text-orange-600" />
+            <span>Ver los {totalExercises} ejercicios</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
       </section>
 

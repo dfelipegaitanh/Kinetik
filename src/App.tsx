@@ -330,6 +330,7 @@ export default function App() {
             customImages={customImages}
             onStartRoutine={startRoutine}
             onResumeWorkout={() => setTab("entrenar")}
+            onGoToCatalog={() => setTab("catalogo")}
             onOpenExerciseDetail={(ex) => setDetailExerciseId(ex.id)}
             onOpenPromptModal={(ex) => setPromptExercise(ex)}
             onCreateCustomRoutine={(routine) =>
