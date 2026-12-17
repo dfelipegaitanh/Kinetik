@@ -2,7 +2,12 @@ export type Discipline = "calistenia" | "gimnasio";
 export type RoutineModality = Discipline | "hibrido";
 export type SkillLevel = "principiante" | "intermedio" | "avanzado" | "pro";
 export type MeasurementType = "reps" | "weight_reps" | "time_sec";
-export type MovementTrack = "empuje" | "tiron" | "pierna" | "core";
+export type MovementTrack =
+  | "empuje_horizontal"
+  | "empuje_vertical"
+  | "tiron"
+  | "pierna"
+  | "core";
 
 export interface MasteryCriteria {
   sets: number;
@@ -115,11 +120,11 @@ export interface CompletedWorkout {
 export interface ExerciseStat {
   exerciseId: string;
   lastDate: number;
-  lastBestValue: number; // best reps or seconds in last session
+  lastBestValue: number;
   lastWeightKg: number;
   lastCompletedSets: number;
-  bestValue: number; // PR reps or seconds
-  bestWeightKg: number; // PR load
+  bestValue: number;
+  bestWeightKg: number;
   mastered: boolean;
   masteredAt?: number;
   history: Array<{
@@ -142,49 +147,57 @@ export type AppTab = "rutinas" | "entrenar" | "catalogo" | "progreso";
 
 export const LEVEL_META: Record<
   SkillLevel,
-  { label: string; order: number; short: string; description: string }
+  { label: string; order: number; short: string; tag: string; description: string }
 > = {
   principiante: {
     label: "Principiante",
     order: 0,
-    short: "Nivel 1",
-    description: "Base técnica, control articular y fuerza inicial.",
+    short: "Nivel 1 · Base",
+    tag: "Base",
+    description: "Palancas favorables, control articular y técnica limpia desde cero.",
   },
   intermedio: {
     label: "Intermedio",
     order: 1,
-    short: "Nivel 2",
-    description: "Dominio del peso corporal y cargas compuestas.",
+    short: "Nivel 2 · Control",
+    tag: "Control",
+    description: "Dominio completo del peso corporal, rangos profundos y estabilidad.",
   },
   avanzado: {
     label: "Avanzado",
     order: 2,
-    short: "Nivel 3",
-    description: "Fuerza unilateral, isométricos exigentes y sobrecarga.",
+    short: "Nivel 3 · Fuerza bruta",
+    tag: "Fuerza bruta",
+    description: "Palancas exigentes, unilateralidad, potencia explosiva e isométricos.",
   },
   pro: {
     label: "Pro",
     order: 3,
-    short: "Nivel 4",
-    description: "Habilidades de élite y levantamientos lastrados avanzados.",
+    short: "Nivel 4 · Élite / Trucos",
+    tag: "Élite / Trucos",
+    description: "Habilidades estáticas, dinámicos de élite y fuerza máxima relativa.",
   },
 };
 
 export const TRACK_META: Record<MovementTrack, { label: string; description: string }> = {
-  empuje: {
-    label: "Empuje",
-    description: "Pecho, hombros y tríceps en planos horizontales y verticales.",
+  empuje_horizontal: {
+    label: "Empuje horizontal",
+    description: "Pecho, tríceps y deltoides anterior: de flexiones en pared hasta Full Planche.",
+  },
+  empuje_vertical: {
+    label: "Empuje vertical",
+    description: "Hombros, trapecio y core invertido: de pike push-ups hasta 90-degree push-ups.",
   },
   tiron: {
-    label: "Tirón",
-    description: "Dorsales, espalda alta, bíceps y fuerza de agarre.",
+    label: "Tirón / Tracción",
+    description: "Espalda, bíceps y agarre: de remo australiano hasta Muscle-Up y Front Lever.",
   },
   pierna: {
-    label: "Pierna y Cadera",
-    description: "Cuádriceps, glúteos, isquiosurales y potencia unilateral.",
+    label: "Piernas",
+    description: "Cuádriceps, glúteos e isquios: de sentadilla asistida hasta Pistol, Nórdico y Dragon Squat.",
   },
   core: {
-    label: "Core e Isométricos",
-    description: "Tensión corporal total, palancas y estabilidad abdominal.",
+    label: "Core / Abdomen",
+    description: "Estabilidad, compresión y palancas: de plancha base hasta V-Sit, Human Flag y Dragon Flag.",
   },
 };

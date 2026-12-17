@@ -20,7 +20,13 @@ interface CatalogViewProps {
 }
 
 const LEVELS: SkillLevel[] = ["principiante", "intermedio", "avanzado", "pro"];
-const TRACKS: MovementTrack[] = ["empuje", "tiron", "pierna", "core"];
+const TRACKS: MovementTrack[] = [
+  "empuje_horizontal",
+  "empuje_vertical",
+  "tiron",
+  "pierna",
+  "core",
+];
 
 export function CatalogView({
   exerciseStats,
@@ -28,7 +34,7 @@ export function CatalogView({
   onOpenExerciseDetail,
   onOpenPromptModal,
 }: CatalogViewProps) {
-  const [viewMode, setViewMode] = useState<"grid" | "tree">("grid");
+  const [viewMode, setViewMode] = useState<"tree" | "grid">("tree");
   const [search, setSearch] = useState("");
   const [discipline, setDiscipline] = useState<Discipline | "todas">("todas");
   const [level, setLevel] = useState<SkillLevel | "todos">("todos");
@@ -50,8 +56,11 @@ export function CatalogView({
     });
   }, [search, discipline, level, track]);
 
-  const customCount = Object.keys(customImages).length;
-  const preGeneratedCount = EXERCISES.filter((e) => Boolean(e.defaultImage)).length;
+  const illustratedCount = useMemo(
+    () =>
+      EXERCISES.filter((e) => Boolean(customImages[e.id] || e.defaultImage)).length,
+    [customImages]
+  );
 
   return (
     <div className="space-y-6">
@@ -59,30 +68,21 @@ export function CatalogView({
       <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl space-y-1.5">
           <p className="text-xs font-medium text-zinc-500">
-            Catálogo curado · {EXERCISES.length} ejercicios · {preGeneratedCount + customCount} con ilustración visual
+            Atlas completo · {EXERCISES.length} ejercicios · {illustratedCount} ilustraciones listas · 5 patrones de movimiento
           </p>
           <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
-            Biblioteca y Árbol de Progresiones
+            Mapa de Progresiones y Catálogo
           </h1>
           <p className="text-sm text-zinc-600">
-            Toca <span className="font-semibold text-zinc-900">Prompt Nano Banana</span> en
-            cualquier tarjeta para copiar el prompt exacto de ese ejercicio y subir tu propia imagen generada.
+            En calistenia progresas cambiando palanca y dificultad: explora las 4 etapas
+            (Base → Control → Fuerza bruta → Élite) o toca{" "}
+            <span className="font-semibold text-zinc-900">Prompt</span> en cualquier
+            ejercicio para generar o subir su imagen.
           </p>
         </div>
 
         {/* View switcher */}
         <div className="flex items-center gap-1 self-start rounded-xl bg-zinc-200/70 p-1 md:self-auto">
-          <button
-            type="button"
-            onClick={() => setViewMode("grid")}
-            className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-              viewMode === "grid"
-                ? "bg-white text-zinc-950 shadow-xs"
-                : "text-zinc-600 hover:text-zinc-950"
-            }`}
-          >
-            Cuadrícula visual
-          </button>
           <button
             type="button"
             onClick={() => setViewMode("tree")}
@@ -93,6 +93,17 @@ export function CatalogView({
             }`}
           >
             Mapa de progresiones
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("grid")}
+            className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+              viewMode === "grid"
+                ? "bg-white text-zinc-950 shadow-xs"
+                : "text-zinc-600 hover:text-zinc-950"
+            }`}
+          >
+            Cuadrícula visual
           </button>
         </div>
       </section>
@@ -106,7 +117,7 @@ export function CatalogView({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar ejercicio, músculo o equipamiento (ej. dominadas, pecho, barra)..."
+              placeholder="Buscar ejercicio, truco o músculo (ej. planche, bandera, dominada, nórdico)..."
               className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white pr-4 pl-10 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none"
             />
           </div>
@@ -139,7 +150,7 @@ export function CatalogView({
                 <option value="todos">Todos los niveles</option>
                 {LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
-                    {LEVEL_META[lvl].label}
+                    {LEVEL_META[lvl].label} ({LEVEL_META[lvl].tag})
                   </option>
                 ))}
               </select>
@@ -151,7 +162,7 @@ export function CatalogView({
               aria-label="Filtrar por patrón de movimiento"
               className="min-h-[44px] rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-800"
             >
-              <option value="todos">Todos los patrones</option>
+              <option value="todos">Los 5 patrones</option>
               {TRACKS.map((t) => (
                 <option key={t} value={t}>
                   {TRACK_META[t].label}
@@ -211,9 +222,9 @@ export function CatalogView({
                           {LEVEL_META[ex.level].label}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>{ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}</span>
+                        <span>{TRACK_META[ex.track].label}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="truncate">{ex.primaryMuscles[0]}</span>
+                        <span>{ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}</span>
                       </div>
 
                       <button
@@ -283,9 +294,9 @@ export function CatalogView({
           </section>
         )
       ) : (
-        /* Progression Tree View */
+        /* 5-Pattern x 4-Level Progression Tree View */
         <section className="space-y-8">
-          {(track === "todos" ? TRACKS : [track]).map((tr) => {
+          {(track === "todos" ? TRACKS : [track]).map((tr, trackIdx) => {
             const trackExercises = filtered.filter((ex) => ex.track === tr);
             if (trackExercises.length === 0) return null;
 
@@ -294,13 +305,18 @@ export function CatalogView({
                 key={tr}
                 className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
               >
-                <div className="border-b border-zinc-100 pb-4">
-                  <h2 className="font-display text-2xl font-bold text-zinc-950">
-                    Ruta de {TRACK_META[tr].label}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-zinc-500">
-                    {TRACK_META[tr].description}
-                  </p>
+                <div className="flex flex-col justify-between gap-2 border-b border-zinc-100 pb-4 sm:flex-row sm:items-end">
+                  <div>
+                    <h2 className="font-display text-2xl font-bold text-zinc-950 sm:text-3xl">
+                      0{trackIdx + 1}. {TRACK_META[tr].label}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-zinc-500">
+                      {TRACK_META[tr].description}
+                    </p>
+                  </div>
+                  <span className="font-mono-num text-xs text-zinc-500">
+                    {trackExercises.length} progresiones
+                  </span>
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -308,68 +324,103 @@ export function CatalogView({
                     const items = trackExercises.filter((ex) => ex.level === lvl);
                     return (
                       <div key={lvl} className="space-y-2.5">
-                        <div className="flex items-center justify-between border-b border-zinc-100 pb-1.5">
-                          <span className="text-xs font-semibold text-zinc-900">
+                        <div className="flex items-center justify-between border-b border-zinc-200/80 pb-2">
+                          <span className="text-xs font-bold text-zinc-950">
                             {LEVEL_META[lvl].label}
                           </span>
-                          <span className="font-mono-num text-[11px] text-zinc-400">
-                            {LEVEL_META[lvl].short}
+                          <span className="font-mono-num text-[11px] font-medium text-zinc-500">
+                            {LEVEL_META[lvl].tag}
                           </span>
                         </div>
 
                         {items.length === 0 ? (
                           <p className="py-2 text-xs text-zinc-400">
-                            Continúa desde rutas combinadas
+                            Sin ejercicios en este filtro
                           </p>
                         ) : (
-                          <div className="space-y-2">
+                          <div className="space-y-2.5">
                             {items.map((ex) => {
                               const stat = exerciseStats[ex.id];
                               const prereqsMet =
                                 ex.prerequisites.length === 0 ||
                                 ex.prerequisites.some((pid) => exerciseStats[pid]?.mastered);
+                              const thumb = customImages[ex.id] || ex.defaultImage;
 
                               return (
-                                <button
+                                <div
                                   key={ex.id}
-                                  type="button"
-                                  onClick={() => onOpenExerciseDetail(ex)}
-                                  className={`flex w-full flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
+                                  className={`overflow-hidden rounded-xl border transition-colors ${
                                     stat?.mastered
-                                      ? "border-emerald-300 bg-emerald-50/50 hover:border-emerald-400"
+                                      ? "border-emerald-300 bg-emerald-50/45"
                                       : prereqsMet
                                         ? "border-zinc-200 bg-[#F6F7F9]/60 hover:border-orange-500/60 hover:bg-white"
-                                        : "border-zinc-200/80 bg-white opacity-85 hover:opacity-100"
+                                        : "border-zinc-200/80 bg-white hover:border-zinc-300"
                                   }`}
                                 >
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[11px] text-zinc-500">
-                                      {ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}
-                                    </span>
-                                    <span
-                                      className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
-                                        stat?.mastered
-                                          ? "text-emerald-700"
-                                          : prereqsMet
-                                            ? "text-orange-700"
-                                            : "text-zinc-400"
-                                      }`}
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenExerciseDetail(ex)}
+                                    className="flex w-full items-start gap-3 p-3 text-left"
+                                  >
+                                    {thumb && (
+                                      <img
+                                        src={thumb}
+                                        alt={ex.name}
+                                        referrerPolicy="no-referrer"
+                                        loading="lazy"
+                                        className="h-12 w-16 shrink-0 rounded-lg border border-zinc-200/70 bg-[#F2F4F7] object-cover"
+                                      />
+                                    )}
+                                    <div className="min-w-0 flex-1 space-y-1">
+                                      <div className="flex items-center justify-between gap-1.5">
+                                        <span className="text-[11px] text-zinc-500">
+                                          {ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}
+                                        </span>
+                                        <span
+                                          className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold ${
+                                            stat?.mastered
+                                              ? "text-emerald-700"
+                                              : prereqsMet
+                                                ? "text-orange-700"
+                                                : "text-zinc-400"
+                                          }`}
+                                        >
+                                          {stat?.mastered && <CheckCircle2 className="h-3 w-3" />}
+                                          {stat?.mastered
+                                            ? "Dominado"
+                                            : prereqsMet
+                                              ? "Disponible"
+                                              : "Meta futura"}
+                                        </span>
+                                      </div>
+                                      <p className="text-sm font-semibold leading-snug text-zinc-950">
+                                        {ex.name}
+                                      </p>
+                                      <p className="font-mono-num text-[11px] text-zinc-500">
+                                        {ex.mastery.label}
+                                      </p>
+                                    </div>
+                                  </button>
+
+                                  <div className="flex items-center justify-between border-t border-zinc-100 px-3 py-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenPromptModal(ex)}
+                                      className="inline-flex min-h-[32px] items-center gap-1 text-[11px] font-semibold text-orange-700 hover:underline"
                                     >
-                                      {stat?.mastered && <CheckCircle2 className="h-3 w-3" />}
-                                      {stat?.mastered
-                                        ? "Dominado"
-                                        : prereqsMet
-                                          ? "Disponible"
-                                          : "Bloqueado"}
-                                    </span>
+                                      <Sparkles className="h-3 w-3" />
+                                      <span>{thumb ? "Ver prompt / editar" : "Prompt imagen"}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenExerciseDetail(ex)}
+                                      className="inline-flex min-h-[32px] items-center gap-0.5 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950"
+                                    >
+                                      <span>Detalle</span>
+                                      <ArrowRight className="h-3 w-3" />
+                                    </button>
                                   </div>
-                                  <p className="text-sm font-semibold text-zinc-950">
-                                    {ex.name}
-                                  </p>
-                                  <p className="font-mono-num text-[11px] text-zinc-500">
-                                    {ex.mastery.label}
-                                  </p>
-                                </button>
+                                </div>
                               );
                             })}
                           </div>
