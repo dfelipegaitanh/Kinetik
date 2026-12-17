@@ -1,0 +1,6 @@
+{
+  "name": "Kinetik",
+  "description": "Seguimiento visual de ejercicios de calistenia y rutinas de gimnasio de Principiante a Pro con progresiones, temporizador y prompts de imagen para Nano Banana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
