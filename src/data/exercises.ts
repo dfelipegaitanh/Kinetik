@@ -73,6 +73,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Hundir el cuello entre los hombros o bajar con rebote brusco.",
     svgPosture: "dips",
+    defaultImage: "/src/assets/images/ex_parallel_dips_1797531854165.jpg",
     nanoBananaPrompt: `Three-quarter front-side view of an athletic calisthenics practitioner performing deep parallel bar dips on matte black steel bars, torso leaning slightly forward, elbows bent past 90 degrees, shoulders depressed. Anatomical burnt-orange emphasis on lower chest and triceps. ${BASE_STYLE}`,
   },
   {
@@ -191,6 +192,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Dar un tirón con la cadera o dejar caer la cabeza hacia atrás.",
     svgPosture: "row",
+    defaultImage: "/src/assets/images/ex_australian_row_1797531856678.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a fit athlete performing an inverted bodyweight row (Australian pull-up) under a matte black horizontal low bar, body completely straight from heels to shoulders, pulling chest toward bar. Anatomical burnt-orange emphasis on upper back and lats. ${BASE_STYLE}`,
   },
   {
@@ -287,6 +289,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Dejarse caer en la parte baja sin control excéntrico.",
     svgPosture: "pistol",
+    defaultImage: "/src/assets/images/ex_pistol_squat_1797531859150.jpg",
     nanoBananaPrompt: `Side-three-quarter view of an advanced calisthenics athlete at the bottom of a single-leg pistol squat, one leg fully extended straight forward parallel to the floor, arms reaching forward for counterbalance, flat supporting heel. Anatomical burnt-orange emphasis on supporting quadricep and glute. ${BASE_STYLE}`,
   },
   {
@@ -333,6 +336,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Encoger los hombros hacia las orejas o doblar las rodillas.",
     svgPosture: "core-hold",
+    defaultImage: "/src/assets/images/ex_lsit_calisthenics_1797531855675.jpg",
     nanoBananaPrompt: `Side-three-quarter view of a calisthenics athlete holding a strict 90-degree L-sit on matte black low parallettes, straight locked arms, depressed shoulders, legs pressed together and extended horizontally with pointed toes. Anatomical burnt-orange emphasis on abs, hip flexors, and triceps. ${BASE_STYLE}`,
   },
   {
@@ -404,6 +408,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Rebotar la barra en el pecho o doblar las muñecas hacia atrás.",
     svgPosture: "bench",
+    defaultImage: "/src/assets/images/ex_bench_press_1797531855740.jpg",
     nanoBananaPrompt: `Three-quarter front-side view of a strength athlete performing a barbell bench press on a minimalist matte black bench rack with black Olympic bumper plates, braced upper back and neutral wrists. Anatomical burnt-orange emphasis on pectorals and triceps. ${BASE_STYLE}`,
   },
   {
@@ -475,6 +480,7 @@ export const EXERCISES: Exercise[] = [
     ],
     commonMistake: "Balancear el torso 45° hacia atrás para mover más peso con inercia.",
     svgPosture: "pulldown",
+    defaultImage: "/src/assets/images/ex_lat_pulldown_1797531857906.jpg",
     nanoBananaPrompt: `Rear three-quarter view of a fit gym athlete seated at a minimalist matte black lat pulldown machine pulling the bar down toward the upper chest, torso slightly angled, elbows driving down. Anatomical burnt-orange emphasis on latissimus dorsi and upper back. ${BASE_STYLE}`,
   },
   {
