@@ -103,7 +103,7 @@ export function ExerciseArtwork({
 
   return (
     <div
-      className={`group relative w-full overflow-hidden bg-[#F2F4F7] ${aspectClass}`}
+      className={`group relative w-full overflow-hidden bg-[#F2F4F7] dark:bg-[#1B1F27] ${aspectClass}`}
     >
       {src && !imgError ? (
         <img
@@ -112,18 +112,18 @@ export function ExerciseArtwork({
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgError(true)}
-          className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
+          className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] dark:brightness-[0.94] dark:contrast-[1.03] ${
             !isBespoke ? "saturate-[0.88]" : ""
           }`}
         />
       ) : (
-        <div className="flex h-full w-full flex-col justify-between bg-[#F2F4F7] p-3 text-left">
-          <div className="h-0.5 w-8 bg-orange-600" />
+        <div className="flex h-full w-full flex-col justify-between bg-[#F2F4F7] p-3 text-left dark:bg-[#1A1E26]">
+          <div className="h-0.5 w-8 bg-orange-600 dark:bg-orange-500" />
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               {TRACK_META[exercise.track].label}
             </p>
-            <p className="mt-0.5 line-clamp-2 text-xs font-semibold text-zinc-800">
+            <p className="mt-0.5 line-clamp-2 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
               {exercise.primaryMuscles.join(" · ")}
             </p>
           </div>
@@ -137,7 +137,7 @@ export function ExerciseArtwork({
             e.stopPropagation();
             onOpenPrompt();
           }}
-          className={`absolute right-2.5 bottom-2.5 flex items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-white/92 text-zinc-900 shadow-sm backdrop-blur-sm transition-colors hover:border-orange-500/60 hover:bg-white hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap shrink-0 ${
+          className={`absolute right-2.5 bottom-2.5 flex items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-white/92 text-zinc-900 shadow-sm backdrop-blur-sm transition-colors hover:border-orange-500/60 hover:bg-white hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:border-zinc-700/90 dark:bg-[#13161C]/92 dark:text-zinc-100 dark:hover:border-orange-500/60 dark:hover:bg-[#1A1E26] dark:hover:text-orange-400 whitespace-nowrap shrink-0 ${
             compact
               ? "min-h-[36px] px-2.5 py-1.5 text-xs font-semibold"
               : "min-h-[40px] px-3 py-2 text-xs font-semibold"
@@ -145,9 +145,9 @@ export function ExerciseArtwork({
           title="Ver prompt para Nano Banana o subir tu imagen"
         >
           {customImage ? (
-            <ImagePlus className="h-3.5 w-3.5 text-orange-600" />
+            <ImagePlus className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
           ) : (
-            <Sparkles className="h-3.5 w-3.5 text-orange-600" />
+            <Sparkles className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
           )}
           <span>
             {customImage

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BarChart3, BookOpen, Dumbbell, Flame } from "lucide-react";
+import { BarChart3, BookOpen, Dumbbell, Flame, Moon, Sun } from "lucide-react";
 import { ActiveWorkoutView } from "./components/ActiveWorkoutView";
 import { CatalogView } from "./components/CatalogView";
 import { ExerciseDetailModal } from "./components/ExerciseDetailModal";
@@ -46,6 +46,28 @@ export default function App() {
     workout: CompletedWorkout;
     newlyMastered: string[];
   } | null>(null);
+
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      const saved = window.localStorage.getItem("kinetik_theme_v1");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // ignore
+    }
+    return "dark";
+  });
+
+  useEffect(() => {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isDark ? "#0B0D11" : "#F6F7F9");
+    try {
+      window.localStorage.setItem("kinetik_theme_v1", theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     saveWorkoutState(state);
@@ -246,15 +268,15 @@ export default function App() {
   const detailExercise = detailExerciseId ? EXERCISE_MAP[detailExerciseId] ?? null : null;
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-[#111317]">
+    <div className="min-h-screen bg-[#F6F7F9] text-[#111317] transition-colors dark:bg-[#0B0D11] dark:text-zinc-100">
       {/* Sticky Top Bar (Desktop 3-zone contract; Mobile compact 52px header) */}
-      <header className="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/92 backdrop-blur-md">
-        <div className="mx-auto flex h-13 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16">
+      <header className="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/92 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#13161C]/92">
+        <div className="mx-auto flex h-13 max-w-7xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6 md:h-16">
           {/* Zone 1: Single-element brand wordmark */}
           <button
             type="button"
             onClick={() => setTab("rutinas")}
-            className="font-display text-2xl font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0"
+            className="font-display text-2xl font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 dark:text-white"
           >
             Kinetik
           </button>
@@ -273,21 +295,30 @@ export default function App() {
                   onClick={() => setTab(item.id)}
                   className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? "font-semibold text-zinc-950"
-                      : "text-zinc-600 hover:text-zinc-950"
+                      ? "font-semibold text-zinc-950 dark:text-white"
+                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute right-0 -bottom-[21px] left-0 h-0.5 bg-orange-600" />
+                    <span className="absolute right-0 -bottom-[21px] left-0 h-0.5 bg-orange-600 dark:bg-orange-500" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Single primary action */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Theme toggle + primary action */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#1A1E26] dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+              title={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+              aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4 text-orange-400" /> : <Moon className="h-4 w-4" />}
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -305,8 +336,8 @@ export default function App() {
               }}
               className={`min-h-[40px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 state.activeWorkout
-                  ? "bg-orange-600 text-white hover:bg-orange-700"
-                  : "bg-zinc-950 text-white hover:bg-zinc-800"
+                  ? "bg-orange-600 text-white hover:bg-orange-500"
+                  : "bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               }`}
             >
               {state.activeWorkout ? "Sesión en curso" : "Iniciar sesión"}
@@ -397,7 +428,7 @@ export default function App() {
       {/* Fixed Mobile Bottom Tab Bar (<= 15% aggregate sticky cap with 52px top bar) */}
       <nav
         aria-label="Navegación móvil"
-        className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-zinc-200 bg-white/95 backdrop-blur-md md:hidden"
+        className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-[#13161C]/95 md:hidden"
       >
         <div className="grid h-16 grid-cols-4 items-center">
           {NAV_ITEMS.map((item) => {
@@ -409,7 +440,9 @@ export default function App() {
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={`flex h-full flex-col items-center justify-center gap-1 transition-colors ${
-                  active ? "text-orange-600" : "text-zinc-500 hover:text-zinc-900"
+                  active
+                    ? "text-orange-600 dark:text-orange-400"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 1.8} />

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
@@ -11,7 +12,14 @@
     font-family: var(--font-sans);
     background-color: #F6F7F9;
     color: #111317;
+    color-scheme: light;
     scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #0B0D11;
+    color: #F4F4F5;
+    color-scheme: dark;
   }
 
   h1, h2 {

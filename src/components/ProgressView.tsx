@@ -186,38 +186,38 @@ export function ProgressView({
     <div className="space-y-8">
       {/* Header */}
       <section className="space-y-1.5">
-        <p className="text-xs font-medium text-zinc-500">
+        <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
           Seguimiento local · Fase 2 incluirá sincronización con cuenta de Gmail
         </p>
-        <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
           Progreso e Historial
         </h1>
       </section>
 
       {/* Summary KPIs */}
-      <section className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+      <section className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#13161C]">
         <div className="p-4 sm:px-5">
-          <p className="text-xs text-zinc-500">Sesiones registradas</p>
-          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Sesiones registradas</p>
+          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {state.workouts.length}
           </p>
         </div>
-        <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5">
-          <p className="text-xs text-zinc-500">Series completadas</p>
-          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950">
+        <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 dark:border-zinc-800">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Series completadas</p>
+          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {totalSetsLogged}
           </p>
         </div>
         <div className="p-4 sm:px-5">
-          <p className="text-xs text-zinc-500">Ejercicios dominados</p>
-          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Ejercicios dominados</p>
+          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {masteredCount}
-            <span className="text-sm font-normal text-zinc-400"> / {EXERCISES.length}</span>
+            <span className="text-sm font-normal text-zinc-400 dark:text-zinc-500"> / {EXERCISES.length}</span>
           </p>
         </div>
-        <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5">
-          <p className="text-xs text-zinc-500">Ejercicios entrenados</p>
-          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950">
+        <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 dark:border-zinc-800">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Ejercicios entrenados</p>
+          <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {trainedExerciseIds.length}
           </p>
         </div>
@@ -225,14 +225,14 @@ export function ProgressView({
 
       {/* Activity Calendar + Beginner-to-Pro Mastery Ladder */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-7">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-7 dark:border-zinc-800 dark:bg-[#13161C]">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-zinc-950">
+            <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
               Actividad últimos 28 días
             </h2>
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">
               Días entrenados:{" "}
-              <span className="font-mono-num font-semibold text-zinc-900">
+              <span className="font-mono-num font-semibold text-zinc-900 dark:text-white">
                 {calendarDays.filter((d) => d.count > 0).length}
               </span>
             </span>
@@ -246,8 +246,8 @@ export function ProgressView({
                   day.count > 0
                     ? "border-orange-500 bg-orange-600 text-white"
                     : day.isToday
-                      ? "border-zinc-900 bg-white text-zinc-950"
-                      : "border-zinc-100 bg-[#F6F7F9] text-zinc-500"
+                      ? "border-zinc-900 bg-white text-zinc-950 dark:border-zinc-300 dark:bg-[#1A1E26] dark:text-white"
+                      : "border-zinc-100 bg-[#F6F7F9] text-zinc-500 dark:border-zinc-800/80 dark:bg-[#1A1E26]/70 dark:text-zinc-400"
                 }`}
                 title={`${day.dayNum}: ${day.count} sesión(es)`}
               >
@@ -260,11 +260,11 @@ export function ProgressView({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-5">
-          <h2 className="text-base font-semibold text-zinc-950">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-5 dark:border-zinc-800 dark:bg-[#13161C]">
+          <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
             Dominio de Principiante a Pro
           </h2>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
             Alcanza la meta técnica de cada ejercicio para avanzar en el mapa.
           </p>
 
@@ -276,14 +276,14 @@ export function ProgressView({
               return (
                 <div key={lvl} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-900">{LEVEL_META[lvl].label}</span>
-                    <span className="font-mono-num text-zinc-600">
+                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">{LEVEL_META[lvl].label}</span>
+                    <span className="font-mono-num text-zinc-600 dark:text-zinc-400">
                       {done} / {lvlExercises.length} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-100">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                     <div
-                      className="h-full rounded-full bg-orange-600 transition-all duration-300"
+                      className="h-full rounded-full bg-orange-600 transition-all duration-300 dark:bg-orange-500"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -295,13 +295,13 @@ export function ProgressView({
       </section>
 
       {/* Evolution Chart & Personal Records */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-[#13161C]">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold text-zinc-950">
+            <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
               Evolución por ejercicio
             </h2>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Compara tu mejor marca por sesión para confirmar sobrecarga progresiva.
             </p>
           </div>
@@ -310,7 +310,7 @@ export function ProgressView({
             <select
               value={activeSelectedExId}
               onChange={(e) => setSelectedExId(e.target.value)}
-              className="min-h-[44px] rounded-xl border border-zinc-200 bg-[#F6F7F9] px-3.5 text-sm font-semibold text-zinc-900"
+              className="min-h-[44px] rounded-xl border border-zinc-200 bg-[#F6F7F9] px-3.5 text-sm font-semibold text-zinc-900 dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100"
             >
               {trainedExerciseIds.map((id) => (
                 <option key={id} value={id}>
@@ -322,17 +322,17 @@ export function ProgressView({
         </div>
 
         {!chartData || !selectedExercise ? (
-          <div className="mt-6 rounded-xl border border-dashed border-zinc-200 bg-[#F6F7F9]/60 px-6 py-10 text-center">
-            <p className="text-sm font-medium text-zinc-700">
+          <div className="mt-6 rounded-xl border border-dashed border-zinc-200 bg-[#F6F7F9]/60 px-6 py-10 text-center dark:border-zinc-800 dark:bg-[#1A1E26]/60">
+            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Completa tu primer entrenamiento para ver la gráfica de evolución aquí.
             </p>
           </div>
         ) : (
           <div className="mt-5 space-y-4">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
               <span>
                 Mejor marca:{" "}
-                <strong className="font-mono-num text-zinc-950">
+                <strong className="font-mono-num text-zinc-950 dark:text-white">
                   {selectedExercise.measurement === "weight_reps"
                     ? `${selectedStat.bestWeightKg} kg × ${selectedStat.bestValue} reps`
                     : `${selectedStat.bestValue} ${chartData.unit}`}
@@ -343,7 +343,7 @@ export function ProgressView({
               {selectedStat.mastered && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Dominado
                   </span>
@@ -363,7 +363,7 @@ export function ProgressView({
                   y1={chartData.height - 20}
                   x2={chartData.width - 20}
                   y2={chartData.height - 20}
-                  stroke="#E4E4E7"
+                  className="stroke-zinc-200 dark:stroke-zinc-800"
                   strokeWidth="1"
                 />
                 {chartData.coords.length > 1 && (
@@ -378,12 +378,18 @@ export function ProgressView({
                 )}
                 {chartData.coords.map((pt, idx) => (
                   <g key={idx}>
-                    <circle cx={pt.x} cy={pt.y} r="4.5" fill="#111317" stroke="#FFFFFF" strokeWidth="2" />
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r="4.5"
+                      className="fill-zinc-950 stroke-white dark:fill-white dark:stroke-[#13161C]"
+                      strokeWidth="2"
+                    />
                     <text
                       x={pt.x}
                       y={pt.y - 10}
                       textAnchor="middle"
-                      className="fill-zinc-900 font-mono text-[10px] font-semibold"
+                      className="fill-zinc-900 font-mono text-[10px] font-semibold dark:fill-zinc-100"
                     >
                       {pt.value}
                       {chartData.unit}
@@ -392,7 +398,7 @@ export function ProgressView({
                       x={pt.x}
                       y={chartData.height - 5}
                       textAnchor="middle"
-                      className="fill-zinc-500 text-[10px]"
+                      className="fill-zinc-500 text-[10px] dark:fill-zinc-400"
                     >
                       {pt.date}
                     </text>
@@ -406,16 +412,16 @@ export function ProgressView({
 
       {/* Workout History List */}
       <section className="space-y-3">
-        <h2 className="font-display text-2xl font-bold text-zinc-950">
+        <h2 className="font-display text-2xl font-bold text-zinc-950 dark:text-white">
           Historial de sesiones
         </h2>
 
         {state.workouts.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center text-sm text-zinc-500">
+          <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-[#13161C] dark:text-zinc-400">
             Aún no has completado sesiones. Inicia una rutina desde la pestaña Rutinas para comenzar tu historial.
           </div>
         ) : (
-          <div className="divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+          <div className="divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#13161C]">
             {state.workouts.map((wk) => {
               const expanded = expandedWorkoutId === wk.id;
               return (
@@ -427,34 +433,34 @@ export function ProgressView({
                       className="flex flex-1 items-start justify-between gap-3 text-left"
                     >
                       <div>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400">
                           {formatDateFull(wk.completedAt)} · {LEVEL_META[wk.level].label} ·{" "}
                           <span className="font-mono-num">{wk.durationMinutes} min</span> ·{" "}
                           <span className="font-mono-num">{wk.totalCompletedSets} series</span>
                         </p>
-                        <h3 className="mt-0.5 text-base font-semibold text-zinc-950">
+                        <h3 className="mt-0.5 text-base font-semibold text-zinc-950 dark:text-white">
                           {wk.routineName}
                         </h3>
                       </div>
                       {expanded ? (
-                        <ChevronUp className="mt-1 h-4 w-4 shrink-0 text-zinc-400" />
+                        <ChevronUp className="mt-1 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
                       ) : (
-                        <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-zinc-400" />
+                        <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
                       )}
                     </button>
 
                     <button
                       type="button"
                       onClick={() => onRepeatWorkout(wk)}
-                      className="flex min-h-[40px] items-center justify-center gap-1.5 self-start rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap sm:self-auto"
+                      className="flex min-h-[40px] items-center justify-center gap-1.5 self-start rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap sm:self-auto dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
                     >
-                      <Play className="h-3.5 w-3.5 text-orange-600" />
+                      <Play className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                       <span>Repetir</span>
                     </button>
                   </div>
 
                   {expanded && (
-                    <div className="mt-4 space-y-2 border-t border-zinc-100 pt-3">
+                    <div className="mt-4 space-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800/80">
                       {wk.exercises.map((exLog, idx) => {
                         const ex = EXERCISE_MAP[exLog.exerciseId];
                         if (!ex) return null;
@@ -466,8 +472,8 @@ export function ProgressView({
                             key={`${exLog.exerciseId}_${idx}`}
                             className="flex flex-wrap items-center justify-between gap-2 text-xs"
                           >
-                            <span className="font-medium text-zinc-800">{ex.name}</span>
-                            <span className="font-mono-num text-zinc-500">
+                            <span className="font-medium text-zinc-800 dark:text-zinc-200">{ex.name}</span>
+                            <span className="font-mono-num text-zinc-500 dark:text-zinc-400">
                               {completed
                                 .map((s) =>
                                   ex.measurement === "weight_reps"
@@ -480,7 +486,7 @@ export function ProgressView({
                         );
                       })}
                       {wk.notes && (
-                        <p className="pt-2 text-xs italic text-zinc-500">
+                        <p className="pt-2 text-xs italic text-zinc-500 dark:text-zinc-400">
                           Notas: {wk.notes}
                         </p>
                       )}
@@ -494,16 +500,16 @@ export function ProgressView({
       </section>
 
       {/* Local Data Backup & Phase 2 Note */}
-      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:px-6">
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:px-6 dark:border-zinc-800 dark:bg-[#13161C]">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-zinc-950">
+          <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
             Respaldo local de tus datos
           </h3>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Exporta o importa tu historial en JSON mientras activamos el inicio de sesión con Gmail en Fase 2.
           </p>
           {backupMessage && (
-            <p className="text-xs font-semibold text-orange-700">{backupMessage}</p>
+            <p className="text-xs font-semibold text-orange-700 dark:text-orange-400">{backupMessage}</p>
           )}
         </div>
 
@@ -524,7 +530,7 @@ export function ProgressView({
           <button
             type="button"
             onClick={handleExportBackup}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Exportar JSON</span>
@@ -532,7 +538,7 @@ export function ProgressView({
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Importar JSON</span>
