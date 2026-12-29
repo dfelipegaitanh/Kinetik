@@ -41,14 +41,14 @@ app.post("/api/adapt-prompt", async (req, res) => {
       exerciseName.trim().length === 0 ||
       basePrompt.trim().length === 0
     ) {
-      res.status(400).json({ error: "Faltan datos del ejercicio para adaptar el prompt." });
+      res.status(400).json({ error: "Missing exercise details needed to adapt the prompt." });
       return;
     }
 
     const ai = getGeminiClient();
     if (!ai) {
       res.status(503).json({
-        error: "La clave GEMINI_API_KEY no está configurada en el entorno. Puedes copiar el prompt base directamente.",
+        error: "GEMINI_API_KEY is not configured in the environment. You can copy the base prompt directly.",
       });
       return;
     }
@@ -84,16 +84,16 @@ app.post("/api/adapt-prompt", async (req, res) => {
 
     const promptText = interaction.output_text?.trim();
     if (!promptText) {
-      res.status(502).json({ error: "No se pudo generar una variación del prompt en este momento." });
+      res.status(502).json({ error: "Could not generate a prompt variation right now." });
       return;
     }
 
     res.json({ prompt: promptText });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Error desconocido al adaptar el prompt.";
+    const message = err instanceof Error ? err.message : "Unknown error while adapting the prompt.";
     console.error("[/api/adapt-prompt] Error:", message);
     res.status(500).json({
-      error: "No se pudo conectar con la API gratuita de Gemini. Revisa tu clave o usa el prompt base.",
+      error: "Could not connect to the Gemini API. Check your key or use the base prompt.",
       details: message,
     });
   }

@@ -16,7 +16,7 @@ interface ExerciseArtworkProps {
  * so no exercise ever falls back to stick-figure placeholders.
  */
 const FAMILY_REFERENCE_BY_ID: Record<string, string> = {
-  // Empuje horizontal
+  // Horizontal push
   "wall-pushup": "/src/assets/images/ex_incline_pushup_1797534926058.jpg",
   "knee-pushup": "/src/assets/images/ex_pushup_calisthenics_1797530895367.jpg",
   "decline-pushup": "/src/assets/images/ex_pushup_calisthenics_1797530895367.jpg",
@@ -26,7 +26,7 @@ const FAMILY_REFERENCE_BY_ID: Record<string, string> = {
   "db-bench-press": "/src/assets/images/ex_bench_press_1797531855740.jpg",
   "weighted-dips": "/src/assets/images/ex_parallel_dips_1797531854165.jpg",
 
-  // Empuje vertical
+  // Vertical push
   "high-plank-hold": "/src/assets/images/ex_pushup_calisthenics_1797530895367.jpg",
   "elevated-pike-pushup": "/src/assets/images/ex_pike_pushup_1797532061793.jpg",
   "wall-hspu": "/src/assets/images/ex_wall_handstand_1797534927982.jpg",
@@ -34,7 +34,7 @@ const FAMILY_REFERENCE_BY_ID: Record<string, string> = {
   "ninety-degree-pushup": "/src/assets/images/ex_full_planche_1797532057888.jpg",
   "overhead-press": "/src/assets/images/ex_pike_pushup_1797532061793.jpg",
 
-  // Tirón / Tracción
+  // Pull / Traction
   "horizontal-australian-row": "/src/assets/images/ex_australian_row_1797531856678.jpg",
   "negative-pullup": "/src/assets/images/ex_pullup_calisthenics_1797530895539.jpg",
   "assisted-pullup": "/src/assets/images/ex_pullup_calisthenics_1797530895539.jpg",
@@ -44,7 +44,7 @@ const FAMILY_REFERENCE_BY_ID: Record<string, string> = {
   "weighted-pullup": "/src/assets/images/ex_pullup_calisthenics_1797530895539.jpg",
   "barbell-row": "/src/assets/images/ex_deadlift_gym_1797530899029.jpg",
 
-  // Piernas
+  // Legs
   "assisted-squat": "/src/assets/images/ex_bodyweight_squat_1797534932123.jpg",
   "goblet-squat": "/src/assets/images/ex_bodyweight_squat_1797534932123.jpg",
   "bulgarian-split-squat": "/src/assets/images/ex_bulgarian_squat_1797536138003.jpg",
@@ -108,7 +108,7 @@ export function ExerciseArtwork({
       {src && !imgError ? (
         <img
           src={src}
-          alt={`Ilustración técnica de ${exercise.name}`}
+          alt={`Technical illustration of ${exercise.name}`}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgError(true)}
@@ -142,7 +142,7 @@ export function ExerciseArtwork({
               ? "min-h-[36px] px-2.5 py-1.5 text-xs font-semibold"
               : "min-h-[40px] px-3 py-2 text-xs font-semibold"
           }`}
-          title="Ver prompt para Nano Banana o subir tu imagen"
+          title="View Nano Banana prompt or upload your own image"
         >
           {customImage ? (
             <ImagePlus className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
@@ -151,10 +151,10 @@ export function ExerciseArtwork({
           )}
           <span>
             {customImage
-              ? "Imagen propia"
+              ? "Custom image"
               : isBespoke
-                ? "Prompt / Editar"
-                : "Arte propio (Prompt)"}
+                ? "Prompt / Edit"
+                : "Custom art (Prompt)"}
           </span>
         </button>
       )}

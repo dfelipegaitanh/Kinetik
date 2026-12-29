@@ -27,14 +27,14 @@ interface ProgressViewProps {
 const LEVELS: SkillLevel[] = ["principiante", "intermedio", "avanzado", "pro"];
 
 function formatDateShort(ts: number): string {
-  return new Intl.DateTimeFormat("es-ES", {
+  return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "short",
   }).format(new Date(ts));
 }
 
 function formatDateFull(ts: number): string {
-  return new Intl.DateTimeFormat("es-ES", {
+  return new Intl.DateTimeFormat("en-US", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -85,7 +85,7 @@ export function ProgressView({
       const d = new Date(today);
       d.setDate(today.getDate() - i);
       const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-      const weekday = new Intl.DateTimeFormat("es-ES", { weekday: "narrow" }).format(d);
+      const weekday = new Intl.DateTimeFormat("en-US", { weekday: "narrow" }).format(d);
       days.push({
         key,
         label: weekday.toUpperCase(),
@@ -114,7 +114,7 @@ export function ProgressView({
     const points = selectedStat.history.map((h) => ({
       date: formatDateShort(h.date),
       value: isWeighted ? h.bestWeightKg : h.bestValue,
-      secondary: isWeighted ? `${h.bestValue} reps` : `${h.completedSets} series`,
+      secondary: isWeighted ? `${h.bestValue} reps` : `${h.completedSets} sets`,
     }));
     const maxVal = Math.max(...points.map((p) => p.value), 1);
     const minVal = Math.min(...points.map((p) => p.value), 0);
@@ -153,10 +153,10 @@ export function ProgressView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `kinetik-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `kinetik-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupMessage("Respaldo JSON descargado.");
+    setBackupMessage("JSON backup downloaded.");
   }
 
   function handleImportFile(file: File) {
@@ -165,7 +165,7 @@ export function ProgressView({
       try {
         const parsed = JSON.parse(String(reader.result)) as UserWorkoutState;
         if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.workouts)) {
-          throw new Error("Archivo inválido");
+          throw new Error("Invalid file");
         }
         onImportState({
           activeWorkout: parsed.activeWorkout ?? null,
@@ -174,9 +174,9 @@ export function ProgressView({
           customRoutines: Array.isArray(parsed.customRoutines) ? parsed.customRoutines : [],
           soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
         });
-        setBackupMessage("Historial importado correctamente.");
+        setBackupMessage("History imported successfully.");
       } catch {
-        setBackupMessage("El archivo JSON no tiene un formato válido de Kinetik.");
+        setBackupMessage("The selected JSON file is not a valid Kinetik backup.");
       }
     };
     reader.readAsText(file);
@@ -187,36 +187,36 @@ export function ProgressView({
       {/* Header */}
       <section className="space-y-1.5">
         <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-          Seguimiento local · Fase 2 incluirá sincronización con cuenta de Gmail
+          Local tracking · Phase 2 will add cloud sync with Google Sign-In
         </p>
         <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
-          Progreso e Historial
+          Progress & History
         </h1>
       </section>
 
       {/* Summary KPIs */}
       <section className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#13161C]">
         <div className="p-4 sm:px-5">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Sesiones registradas</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Logged sessions</p>
           <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {state.workouts.length}
           </p>
         </div>
         <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 dark:border-zinc-800">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Series completadas</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Completed sets</p>
           <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {totalSetsLogged}
           </p>
         </div>
         <div className="p-4 sm:px-5">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Ejercicios dominados</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastered exercises</p>
           <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {masteredCount}
             <span className="text-sm font-normal text-zinc-400 dark:text-zinc-500"> / {EXERCISES.length}</span>
           </p>
         </div>
         <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 dark:border-zinc-800">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Ejercicios entrenados</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Exercises trained</p>
           <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
             {trainedExerciseIds.length}
           </p>
@@ -228,10 +228,10 @@ export function ProgressView({
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-7 dark:border-zinc-800 dark:bg-[#13161C]">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
-              Actividad últimos 28 días
+              Last 28 days activity
             </h2>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              Días entrenados:{" "}
+              Training days:{" "}
               <span className="font-mono-num font-semibold text-zinc-900 dark:text-white">
                 {calendarDays.filter((d) => d.count > 0).length}
               </span>
@@ -249,7 +249,7 @@ export function ProgressView({
                       ? "border-zinc-900 bg-white text-zinc-950 dark:border-zinc-300 dark:bg-[#1A1E26] dark:text-white"
                       : "border-zinc-100 bg-[#F6F7F9] text-zinc-500 dark:border-zinc-800/80 dark:bg-[#1A1E26]/70 dark:text-zinc-400"
                 }`}
-                title={`${day.dayNum}: ${day.count} sesión(es)`}
+                title={`${day.dayNum}: ${day.count} session(s)`}
               >
                 <span className="text-[10px] opacity-75">{day.label}</span>
                 <span className="font-mono-num mt-0.5 text-xs font-semibold">
@@ -262,10 +262,10 @@ export function ProgressView({
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-5 dark:border-zinc-800 dark:bg-[#13161C]">
           <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
-            Dominio de Principiante a Pro
+            Mastery from Beginner to Pro
           </h2>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            Alcanza la meta técnica de cada ejercicio para avanzar en el mapa.
+            Hit each exercise's technical target to advance across the map.
           </p>
 
           <div className="mt-5 space-y-4">
@@ -299,10 +299,10 @@ export function ProgressView({
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-base font-semibold text-zinc-950 dark:text-white">
-              Evolución por ejercicio
+              Exercise trend
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Compara tu mejor marca por sesión para confirmar sobrecarga progresiva.
+              Compare your best mark per session to confirm progressive overload.
             </p>
           </div>
 
@@ -324,14 +324,14 @@ export function ProgressView({
         {!chartData || !selectedExercise ? (
           <div className="mt-6 rounded-xl border border-dashed border-zinc-200 bg-[#F6F7F9]/60 px-6 py-10 text-center dark:border-zinc-800 dark:bg-[#1A1E26]/60">
             <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              Completa tu primer entrenamiento para ver la gráfica de evolución aquí.
+              Complete your first workout to see your progression chart here.
             </p>
           </div>
         ) : (
           <div className="mt-5 space-y-4">
             <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
               <span>
-                Mejor marca:{" "}
+                Personal best:{" "}
                 <strong className="font-mono-num text-zinc-950 dark:text-white">
                   {selectedExercise.measurement === "weight_reps"
                     ? `${selectedStat.bestWeightKg} kg × ${selectedStat.bestValue} reps`
@@ -339,13 +339,13 @@ export function ProgressView({
                 </strong>
               </span>
               <span aria-hidden="true">·</span>
-              <span>Meta: {selectedExercise.mastery.label}</span>
+              <span>Goal: {selectedExercise.mastery.label}</span>
               {selectedStat.mastered && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Dominado
+                    Mastered
                   </span>
                 </>
               )}
@@ -356,7 +356,7 @@ export function ProgressView({
                 viewBox={`0 0 ${chartData.width} ${chartData.height}`}
                 className="h-44 w-full min-w-[320px]"
                 role="img"
-                aria-label={`Gráfica de progreso de ${selectedExercise.name}`}
+                aria-label={`Progress chart for ${selectedExercise.name}`}
               >
                 <line
                   x1="20"
@@ -413,12 +413,12 @@ export function ProgressView({
       {/* Workout History List */}
       <section className="space-y-3">
         <h2 className="font-display text-2xl font-bold text-zinc-950 dark:text-white">
-          Historial de sesiones
+          Session history
         </h2>
 
         {state.workouts.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-[#13161C] dark:text-zinc-400">
-            Aún no has completado sesiones. Inicia una rutina desde la pestaña Rutinas para comenzar tu historial.
+            No completed sessions yet. Launch a routine from the Routines tab to start logging history.
           </div>
         ) : (
           <div className="divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#13161C]">
@@ -436,7 +436,7 @@ export function ProgressView({
                         <p className="text-xs text-zinc-500 dark:text-zinc-400">
                           {formatDateFull(wk.completedAt)} · {LEVEL_META[wk.level].label} ·{" "}
                           <span className="font-mono-num">{wk.durationMinutes} min</span> ·{" "}
-                          <span className="font-mono-num">{wk.totalCompletedSets} series</span>
+                          <span className="font-mono-num">{wk.totalCompletedSets} sets</span>
                         </p>
                         <h3 className="mt-0.5 text-base font-semibold text-zinc-950 dark:text-white">
                           {wk.routineName}
@@ -455,7 +455,7 @@ export function ProgressView({
                       className="flex min-h-[40px] items-center justify-center gap-1.5 self-start rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap sm:self-auto dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
                     >
                       <Play className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
-                      <span>Repetir</span>
+                      <span>Repeat</span>
                     </button>
                   </div>
 
@@ -487,7 +487,7 @@ export function ProgressView({
                       })}
                       {wk.notes && (
                         <p className="pt-2 text-xs italic text-zinc-500 dark:text-zinc-400">
-                          Notas: {wk.notes}
+                          Notes: {wk.notes}
                         </p>
                       )}
                     </div>
@@ -503,10 +503,10 @@ export function ProgressView({
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:px-6 dark:border-zinc-800 dark:bg-[#13161C]">
         <div className="space-y-1">
           <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
-            Respaldo local de tus datos
+            Local data backup
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Exporta o importa tu historial en JSON mientras activamos el inicio de sesión con Gmail en Fase 2.
+            Export or import your workout history as JSON while Google Sign-In cloud sync arrives in Phase 2.
           </p>
           {backupMessage && (
             <p className="text-xs font-semibold text-orange-700 dark:text-orange-400">{backupMessage}</p>
@@ -533,7 +533,7 @@ export function ProgressView({
             className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Exportar JSON</span>
+            <span>Export JSON</span>
           </button>
           <button
             type="button"
@@ -541,7 +541,7 @@ export function ProgressView({
             className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
             <Upload className="h-3.5 w-3.5" />
-            <span>Importar JSON</span>
+            <span>Import JSON</span>
           </button>
         </div>
       </section>

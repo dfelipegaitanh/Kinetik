@@ -5,7 +5,7 @@ const DB_VERSION = 1;
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === "undefined") {
-      reject(new Error("IndexedDB no disponible"));
+      reject(new Error("IndexedDB unavailable"));
       return;
     }
     const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -73,10 +73,10 @@ export async function deleteCustomImage(exerciseId: string): Promise<void> {
 export async function compressImageFile(file: File | Blob, maxWidth = 1024): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error("No se pudo leer el archivo de imagen."));
+    reader.onerror = () => reject(new Error("Could not read image file."));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error("Formato de imagen no compatible."));
+      img.onerror = () => reject(new Error("Unsupported image format."));
       img.onload = () => {
         const scale = Math.min(1, maxWidth / Math.max(img.width, img.height, 1));
         const width = Math.max(1, Math.round(img.width * scale));

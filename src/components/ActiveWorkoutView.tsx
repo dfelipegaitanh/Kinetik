@@ -118,9 +118,9 @@ export function ActiveWorkoutView({
               <Trophy className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Sesión guardada localmente</p>
+              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Session saved locally</p>
               <h1 className="font-display text-3xl font-bold text-zinc-950 dark:text-white">
-                Entrenamiento completado
+                Workout complete
               </h1>
             </div>
           </div>
@@ -131,19 +131,19 @@ export function ActiveWorkoutView({
 
           <div className="mt-6 grid grid-cols-3 divide-x divide-zinc-200 rounded-xl border border-zinc-200 bg-[#F6F7F9] dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#1A1E26]">
             <div className="p-4">
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Duración</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Duration</p>
               <p className="font-mono-num mt-1 text-xl font-semibold text-zinc-950 dark:text-white">
                 {workout.durationMinutes} min
               </p>
             </div>
             <div className="p-4">
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Series hechas</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Sets completed</p>
               <p className="font-mono-num mt-1 text-xl font-semibold text-zinc-950 dark:text-white">
                 {workout.totalCompletedSets}
               </p>
             </div>
             <div className="p-4">
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Dominados</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastered</p>
               <p className="font-mono-num mt-1 text-xl font-semibold text-orange-600 dark:text-orange-400">
                 +{newlyMastered.length}
               </p>
@@ -153,7 +153,7 @@ export function ActiveWorkoutView({
           {newlyMastered.length > 0 && (
             <div className="mt-6 space-y-2 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-800/70 dark:bg-emerald-950/30">
               <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-300">
-                Nuevos ejercicios dominados
+                Newly mastered exercises
               </p>
               <ul className="space-y-1 text-sm text-emerald-800 dark:text-emerald-200">
                 {newlyMastered.map((id) => {
@@ -166,7 +166,7 @@ export function ActiveWorkoutView({
                   return (
                     <li key={id}>
                       <span className="font-semibold">{ex.name}</span>
-                      {nextNames ? ` → Ya estás listo para: ${nextNames}` : " (Nivel cumbre alcanzado)"}
+                      {nextNames ? ` → Ready to unlock: ${nextNames}` : " (Peak tier reached)"}
                     </li>
                   );
                 })}
@@ -183,14 +183,14 @@ export function ActiveWorkoutView({
               }}
               className="min-h-[44px] flex-1 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 whitespace-nowrap dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
-              Ver mi progreso
+              View progress
             </button>
             <button
               type="button"
               onClick={onDismissSummary}
               className="min-h-[44px] rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
-              Volver
+              Back
             </button>
           </div>
         </div>
@@ -207,13 +207,13 @@ export function ActiveWorkoutView({
       <div className="mx-auto max-w-4xl space-y-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Modo entrenamiento activo</p>
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Active workout mode</p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
-              Listo para entrenar
+              Ready to train
             </h1>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Arranca una rutina recomendada para tu nivel ({LEVEL_META[userLevel].label}) o
-              inicia una sesión libre añadiendo los ejercicios que quieras.
+              Start a recommended routine for your level ({LEVEL_META[userLevel].label}) or
+              launch a free session and add any exercises you want.
             </p>
           </div>
           <button
@@ -222,7 +222,7 @@ export function ActiveWorkoutView({
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-50 whitespace-nowrap shrink-0 dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-100 dark:hover:bg-[#1A1E26]"
           >
             <Plus className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-            <span>Entrenamiento libre</span>
+            <span>Free workout</span>
           </button>
         </div>
 
@@ -237,7 +237,7 @@ export function ActiveWorkoutView({
                   <span className="font-semibold text-orange-700 dark:text-orange-400">
                     {LEVEL_META[routine.level].label}
                   </span>{" "}
-                  · {routine.estimatedMinutes} min · {routine.exercises.length} ejercicios
+                  · {routine.estimatedMinutes} min · {routine.exercises.length} exercises
                 </p>
                 <h2 className="font-display mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
                   {routine.name}
@@ -250,7 +250,7 @@ export function ActiveWorkoutView({
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 whitespace-nowrap dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
                 <Play className="h-4 w-4" />
-                <span>Comenzar ahora</span>
+                <span>Start now</span>
               </button>
             </div>
           ))}
@@ -426,7 +426,7 @@ export function ActiveWorkoutView({
   const isWeighted = currentExercise?.measurement === "weight_reps";
   const isTime = currentExercise?.measurement === "time_sec";
   const valueStep = isTime ? 5 : 1;
-  const valueLabel = isTime ? "Segundos" : "Reps";
+  const valueLabel = isTime ? "Seconds" : "Reps";
 
   const pickerResults = EXERCISES.filter((ex) => {
     const q = pickerSearch.trim().toLowerCase();
@@ -448,7 +448,7 @@ export function ActiveWorkoutView({
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-num">
-              {doneSets} / {totalSets} series completadas
+              {doneSets} / {totalSets} sets completed
             </span>
             <span aria-hidden="true">·</span>
             <span>{LEVEL_META[activeWorkout.level].label}</span>
@@ -463,15 +463,15 @@ export function ActiveWorkoutView({
             type="button"
             onClick={onToggleSound}
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
-            title={soundEnabled ? "Silenciar aviso de descanso" : "Activar sonido de descanso"}
-            aria-label={soundEnabled ? "Silenciar aviso de descanso" : "Activar sonido de descanso"}
+            title={soundEnabled ? "Mute rest timer chime" : "Enable rest timer chime"}
+            aria-label={soundEnabled ? "Mute rest timer chime" : "Enable rest timer chime"}
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />}
           </button>
 
           {confirmDiscard ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1 dark:border-red-900/70 dark:bg-red-950/50">
-              <span className="text-xs font-medium text-red-700 dark:text-red-300">¿Descartar?</span>
+              <span className="text-xs font-medium text-red-700 dark:text-red-300">Discard?</span>
               <button
                 type="button"
                 onClick={() => {
@@ -480,7 +480,7 @@ export function ActiveWorkoutView({
                 }}
                 className="min-h-[36px] rounded-lg bg-red-600 px-2.5 text-xs font-semibold text-white hover:bg-red-700"
               >
-                Sí
+                Yes
               </button>
               <button
                 type="button"
@@ -496,7 +496,7 @@ export function ActiveWorkoutView({
               onClick={() => setConfirmDiscard(true)}
               className="min-h-[44px] rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-50 hover:text-red-600 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-red-400"
             >
-              Cancelar
+              Cancel
             </button>
           )}
 
@@ -506,7 +506,7 @@ export function ActiveWorkoutView({
             className="flex min-h-[44px] items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-500 whitespace-nowrap"
           >
             <Check className="h-4 w-4" />
-            <span>Finalizar y guardar</span>
+            <span>Finish & save</span>
           </button>
         </div>
       </section>
@@ -517,7 +517,7 @@ export function ActiveWorkoutView({
           <div className="flex items-center gap-3">
             <Clock className="h-5 w-5 shrink-0 text-orange-400" />
             <div>
-              <p className="text-xs text-zinc-400">Descanso entre series</p>
+              <p className="text-xs text-zinc-400">Rest between sets</p>
               <p className="font-mono-num text-2xl font-semibold text-white">
                 {formatSeconds(restRemainingSec)}
               </p>
@@ -554,7 +554,7 @@ export function ActiveWorkoutView({
               onClick={() => onUpdateActiveWorkout({ ...activeWorkout, restEndsAt: null })}
               className="min-h-[40px] rounded-xl bg-orange-600 px-3.5 text-xs font-semibold text-white hover:bg-orange-500 whitespace-nowrap"
             >
-              Saltar
+              Skip
             </button>
           </div>
         </section>
@@ -595,7 +595,7 @@ export function ActiveWorkoutView({
           className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-dashed border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:border-orange-500 hover:text-orange-700 whitespace-nowrap dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-300 dark:hover:border-orange-500 dark:hover:text-orange-400"
         >
           <Plus className="h-3.5 w-3.5" />
-          <span>Añadir ejercicio</span>
+          <span>Add exercise</span>
         </button>
       </div>
 
@@ -614,7 +614,7 @@ export function ActiveWorkoutView({
               <div className="space-y-3 p-5">
                 <div>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                    {currentExercise.discipline === "calistenia" ? "Calistenia" : "Gimnasio"} ·{" "}
+                    {currentExercise.discipline === "calistenia" ? "Calisthenics" : "Gym"} ·{" "}
                     {LEVEL_META[currentExercise.level].label} ·{" "}
                     {currentExercise.primaryMuscles.join(", ")}
                   </p>
@@ -626,17 +626,17 @@ export function ActiveWorkoutView({
                 {/* Inline Progressive Overload Reference */}
                 <div className="grid grid-cols-2 gap-3 border-y border-zinc-100 py-3 dark:border-zinc-800/80">
                   <div>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Última sesión</p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Last session</p>
                     <p className="font-mono-num mt-0.5 text-sm font-semibold text-zinc-950 dark:text-white">
                       {currentStat
                         ? isWeighted
                           ? `${currentStat.lastWeightKg} kg × ${currentStat.lastBestValue}`
                           : `${currentStat.lastCompletedSets} × ${currentStat.lastBestValue} ${isTime ? "s" : "reps"}`
-                        : "Primera vez"}
+                        : "First time"}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Meta de dominio</p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastery goal</p>
                     <p className="font-mono-num mt-0.5 text-sm font-semibold text-orange-700 dark:text-orange-400">
                       {currentExercise.mastery.label}
                     </p>
@@ -649,7 +649,7 @@ export function ActiveWorkoutView({
                   onClick={() => setShowCues((v) => !v)}
                   className="flex min-h-[40px] w-full items-center justify-between text-left text-xs font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                 >
-                  <span>Claves de técnica y error a evitar</span>
+                  <span>Technique cues & common mistake</span>
                   {showCues ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </button>
                 {showCues && (
@@ -663,7 +663,7 @@ export function ActiveWorkoutView({
                       </p>
                     ))}
                     <p className="pt-1 text-zinc-700 dark:text-zinc-300">
-                      <span className="font-semibold">Evita:</span> {currentExercise.commonMistake}
+                      <span className="font-semibold">Avoid:</span> {currentExercise.commonMistake}
                     </p>
                   </div>
                 )}
@@ -678,7 +678,7 @@ export function ActiveWorkoutView({
                         className="flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 px-3 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-[#1A1E26]"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
-                        <span className="truncate">Bajar: {easierPrereq.name}</span>
+                        <span className="truncate">Scale down: {easierPrereq.name}</span>
                       </button>
                     )}
                     {harderUnlock && (
@@ -687,7 +687,7 @@ export function ActiveWorkoutView({
                         onClick={() => handleSwapProgression(harderUnlock.id)}
                         className="flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 px-3 text-xs font-semibold text-zinc-700 hover:border-orange-400 hover:text-orange-700 whitespace-nowrap dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-orange-500/60 dark:hover:text-orange-400"
                       >
-                        <span className="truncate">Subir: {harderUnlock.name}</span>
+                        <span className="truncate">Level up: {harderUnlock.name}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     )}
@@ -703,14 +703,14 @@ export function ActiveWorkoutView({
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
                 <div>
                   <h3 className="text-base font-semibold text-zinc-950 dark:text-white">
-                    Registro de series
+                    Set tracker
                   </h3>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                    Toca el check al completar cada serie para activar {currentLog.restSeconds} s de descanso.
+                    Tap check after each set to start a {currentLog.restSeconds} s rest timer.
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">Descanso:</span>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400">Rest:</span>
                   <select
                     value={currentLog.restSeconds}
                     onChange={(e) =>
@@ -752,7 +752,7 @@ export function ActiveWorkoutView({
                           type="button"
                           onClick={() => handleRemoveSet(set.id)}
                           className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-white hover:text-red-600 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-red-400"
-                          aria-label={`Eliminar serie ${idx + 1}`}
+                          aria-label={`Remove set ${idx + 1}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -767,7 +767,7 @@ export function ActiveWorkoutView({
                             type="button"
                             onClick={() => handleAdjustSet(set.id, "weightKg", -2.5)}
                             className="flex h-11 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-200 dark:hover:bg-zinc-800"
-                            aria-label="Restar 2.5 kg"
+                            aria-label="Subtract 2.5 kg"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -780,7 +780,7 @@ export function ActiveWorkoutView({
                               onChange={(e) =>
                                 handleDirectSetChange(set.id, "weightKg", e.target.value)
                               }
-                              aria-label={`Peso serie ${idx + 1}`}
+                              aria-label={`Weight set ${idx + 1}`}
                               className="font-mono-num h-11 w-16 rounded-xl border border-zinc-200 bg-white text-center text-sm font-semibold text-zinc-950 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#13161C] dark:text-white"
                             />
                             <span className="mt-0.5 text-[10px] text-zinc-500 dark:text-zinc-400">kg</span>
@@ -789,7 +789,7 @@ export function ActiveWorkoutView({
                             type="button"
                             onClick={() => handleAdjustSet(set.id, "weightKg", 2.5)}
                             className="flex h-11 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-200 dark:hover:bg-zinc-800"
-                            aria-label="Sumar 2.5 kg"
+                            aria-label="Add 2.5 kg"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -802,7 +802,7 @@ export function ActiveWorkoutView({
                           type="button"
                           onClick={() => handleAdjustSet(set.id, "value", -valueStep)}
                           className="flex h-11 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-200 dark:hover:bg-zinc-800"
-                          aria-label={`Restar ${valueLabel}`}
+                          aria-label={`Decrease ${valueLabel}`}
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -814,7 +814,7 @@ export function ActiveWorkoutView({
                             onChange={(e) =>
                               handleDirectSetChange(set.id, "value", e.target.value)
                             }
-                            aria-label={`${valueLabel} serie ${idx + 1}`}
+                            aria-label={`${valueLabel} set ${idx + 1}`}
                             className="font-mono-num h-11 w-16 rounded-xl border border-zinc-200 bg-white text-center text-sm font-semibold text-zinc-950 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#13161C] dark:text-white"
                           />
                           <span className="mt-0.5 text-[10px] text-zinc-500 dark:text-zinc-400">{valueLabel}</span>
@@ -823,7 +823,7 @@ export function ActiveWorkoutView({
                           type="button"
                           onClick={() => handleAdjustSet(set.id, "value", valueStep)}
                           className="flex h-11 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-200 dark:hover:bg-zinc-800"
-                          aria-label={`Sumar ${valueLabel}`}
+                          aria-label={`Increase ${valueLabel}`}
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -838,7 +838,7 @@ export function ActiveWorkoutView({
                             ? "bg-emerald-600 text-white hover:bg-emerald-500"
                             : "bg-zinc-950 text-white hover:bg-orange-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-orange-500 dark:hover:text-white"
                         }`}
-                        aria-label={set.completed ? "Desmarcar serie" : "Completar serie"}
+                        aria-label={set.completed ? "Unmark set" : "Complete set"}
                       >
                         <Check className="h-5 w-5" />
                       </button>
@@ -854,7 +854,7 @@ export function ActiveWorkoutView({
                   className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-800 hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
                   <Plus className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-                  <span>Añadir serie</span>
+                  <span>Add set</span>
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -870,7 +870,7 @@ export function ActiveWorkoutView({
                     className="flex min-h-[44px] items-center gap-1 rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 whitespace-nowrap dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
-                    <span>Anterior</span>
+                    <span>Previous</span>
                   </button>
                   <button
                     type="button"
@@ -886,7 +886,7 @@ export function ActiveWorkoutView({
                     }
                     className="flex min-h-[44px] items-center gap-1 rounded-xl bg-zinc-950 px-4 text-xs font-semibold text-white hover:bg-zinc-800 disabled:opacity-40 whitespace-nowrap dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                   >
-                    <span>Siguiente ejercicio</span>
+                    <span>Next exercise</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -899,7 +899,7 @@ export function ActiveWorkoutView({
                 htmlFor="session-notes"
                 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
-                Notas de la sesión (sensaciones, agarre, tempo)
+                Session notes (feel, grip, tempo)
               </label>
               <textarea
                 id="session-notes"
@@ -908,7 +908,7 @@ export function ActiveWorkoutView({
                 onChange={(e) =>
                   onUpdateActiveWorkout({ ...activeWorkout, notes: e.target.value })
                 }
-                placeholder="Ej: Dominadas muy limpias hoy, listo para probar +5 kg la próxima semana..."
+                placeholder="e.g. Clean pull-ups today, ready to try +5 kg next week..."
                 className="mt-2 w-full resize-none rounded-xl border border-zinc-200 bg-[#F6F7F9] p-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:placeholder:text-zinc-500"
               />
             </div>
@@ -917,14 +917,14 @@ export function ActiveWorkoutView({
       ) : (
         <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-[#13161C]">
           <p className="text-base font-semibold text-zinc-900 dark:text-white">
-            Añade tu primer ejercicio a esta sesión libre
+            Add your first exercise to this free session
           </p>
           <button
             type="button"
             onClick={() => setShowAddPicker(true)}
             className="mt-4 min-h-[44px] rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
-            Elegir ejercicio del catálogo
+            Pick exercise from catalog
           </button>
         </div>
       )}
@@ -944,13 +944,13 @@ export function ActiveWorkoutView({
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-zinc-200 sm:hidden dark:bg-zinc-700" />
             <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
               <h3 className="font-display text-2xl font-bold text-zinc-950 dark:text-white">
-                Añadir ejercicio
+                Add exercise
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAddPicker(false)}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-                aria-label="Cerrar selector"
+                aria-label="Close picker"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -960,7 +960,7 @@ export function ActiveWorkoutView({
                 type="text"
                 value={pickerSearch}
                 onChange={(e) => setPickerSearch(e.target.value)}
-                placeholder="Buscar por nombre o músculo..."
+                placeholder="Search by name or muscle..."
                 className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:placeholder:text-zinc-500"
               />
             </div>
@@ -975,7 +975,7 @@ export function ActiveWorkoutView({
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{ex.name}</p>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"} ·{" "}
+                      {ex.discipline === "calistenia" ? "Calisthenics" : "Gym"} ·{" "}
                       {LEVEL_META[ex.level].label} · {ex.primaryMuscles.join(", ")}
                     </p>
                   </div>

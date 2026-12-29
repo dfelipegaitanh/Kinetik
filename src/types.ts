@@ -150,54 +150,54 @@ export const LEVEL_META: Record<
   { label: string; order: number; short: string; tag: string; description: string }
 > = {
   principiante: {
-    label: "Principiante",
+    label: "Beginner",
     order: 0,
-    short: "Nivel 1 · Base",
+    short: "Level 1 · Base",
     tag: "Base",
-    description: "Palancas favorables, control articular y técnica limpia desde cero.",
+    description: "Favorable leverage, joint control, and clean technique from scratch.",
   },
   intermedio: {
-    label: "Intermedio",
+    label: "Intermediate",
     order: 1,
-    short: "Nivel 2 · Control",
+    short: "Level 2 · Control",
     tag: "Control",
-    description: "Dominio completo del peso corporal, rangos profundos y estabilidad.",
+    description: "Full bodyweight mastery, deep ranges of motion, and stability.",
   },
   avanzado: {
-    label: "Avanzado",
+    label: "Advanced",
     order: 2,
-    short: "Nivel 3 · Fuerza bruta",
-    tag: "Fuerza bruta",
-    description: "Palancas exigentes, unilateralidad, potencia explosiva e isométricos.",
+    short: "Level 3 · Raw Strength",
+    tag: "Raw Strength",
+    description: "Demanding leverages, unilateral work, explosive power, and isometrics.",
   },
   pro: {
     label: "Pro",
     order: 3,
-    short: "Nivel 4 · Élite / Trucos",
-    tag: "Élite / Trucos",
-    description: "Habilidades estáticas, dinámicos de élite y fuerza máxima relativa.",
+    short: "Level 4 · Elite / Skills",
+    tag: "Elite / Skills",
+    description: "Static holds, elite dynamic skills, and peak relative strength.",
   },
 };
 
 export const TRACK_META: Record<MovementTrack, { label: string; description: string }> = {
   empuje_horizontal: {
-    label: "Empuje horizontal",
-    description: "Pecho, tríceps y deltoides anterior: de flexiones en pared hasta Full Planche.",
+    label: "Horizontal Push",
+    description: "Chest, triceps, and anterior deltoid: from wall push-ups to Full Planche.",
   },
   empuje_vertical: {
-    label: "Empuje vertical",
-    description: "Hombros, trapecio y core invertido: de pike push-ups hasta 90-degree push-ups.",
+    label: "Vertical Push",
+    description: "Shoulders, traps, and inverted core: from pike push-ups to 90-degree push-ups.",
   },
   tiron: {
-    label: "Tirón / Tracción",
-    description: "Espalda, bíceps y agarre: de remo australiano hasta Muscle-Up y Front Lever.",
+    label: "Pull / Traction",
+    description: "Back, biceps, and grip: from Australian rows to Muscle-Up and Front Lever.",
   },
   pierna: {
-    label: "Piernas",
-    description: "Cuádriceps, glúteos e isquios: de sentadilla asistida hasta Pistol, Nórdico y Dragon Squat.",
+    label: "Legs",
+    description: "Quads, glutes, and hamstrings: from assisted squats to Pistol, Nordic, and Dragon Squat.",
   },
   core: {
-    label: "Core / Abdomen",
-    description: "Estabilidad, compresión y palancas: de plancha base hasta V-Sit, Human Flag y Dragon Flag.",
+    label: "Core / Abs",
+    description: "Stability, compression, and levers: from basic plank to V-Sit, Human Flag, and Dragon Flag.",
   },
 };

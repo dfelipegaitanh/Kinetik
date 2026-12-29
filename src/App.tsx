@@ -30,10 +30,10 @@ import {
 } from "./types";
 
 const NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof Flame }> = [
-  { id: "rutinas", label: "Rutinas", icon: Flame },
-  { id: "entrenar", label: "Entrenar", icon: Dumbbell },
-  { id: "catalogo", label: "Catálogo", icon: BookOpen },
-  { id: "progreso", label: "Progreso", icon: BarChart3 },
+  { id: "rutinas", label: "Routines", icon: Flame },
+  { id: "entrenar", label: "Train", icon: Dumbbell },
+  { id: "catalogo", label: "Catalog", icon: BookOpen },
+  { id: "progreso", label: "Progress", icon: BarChart3 },
 ];
 
 export default function App() {
@@ -144,7 +144,7 @@ export default function App() {
     const now = Date.now();
     const workout: ActiveWorkout = {
       id: `active_${now}`,
-      routineName: "Entrenamiento libre",
+      routineName: "Free workout",
       modality: "hibrido",
       level: userLevel,
       startedAt: now,
@@ -193,7 +193,7 @@ export default function App() {
           ...prev,
           activeWorkout: {
             id: `active_${now}`,
-            routineName: `Sesión rápida · ${exercise.name}`,
+            routineName: `Quick session · ${exercise.name}`,
             modality: exercise.discipline,
             level: exercise.level,
             startedAt: now,
@@ -283,7 +283,7 @@ export default function App() {
 
           {/* Zone 2: 4 clean single-line text nav links (desktop) */}
           <nav
-            aria-label="Navegación principal"
+            aria-label="Primary navigation"
             className="hidden items-center gap-7 md:flex"
           >
             {NAV_ITEMS.map((item) => {
@@ -314,8 +314,8 @@ export default function App() {
               type="button"
               onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#1A1E26] dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
-              title={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-              aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
               {theme === "dark" ? <Sun className="h-4 w-4 text-orange-400" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -340,7 +340,7 @@ export default function App() {
                   : "bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               }`}
             >
-              {state.activeWorkout ? "Sesión en curso" : "Iniciar sesión"}
+              {state.activeWorkout ? "Active session" : "Start session"}
             </button>
           </div>
         </div>
@@ -427,7 +427,7 @@ export default function App() {
 
       {/* Fixed Mobile Bottom Tab Bar (<= 15% aggregate sticky cap with 52px top bar) */}
       <nav
-        aria-label="Navegación móvil"
+        aria-label="Mobile navigation"
         className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-[#13161C]/95 md:hidden"
       >
         <div className="grid h-16 grid-cols-4 items-center">

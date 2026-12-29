@@ -3,12 +3,12 @@ import { Routine } from "../types";
 export const DEFAULT_ROUTINES: Routine[] = [
   {
     id: "cal-beg-full",
-    name: "Calistenia Nivel 1 · Base Full Body",
-    subtitle: "Los 5 patrones desde cero: empuje horizontal, vertical, tirón, pierna y core.",
+    name: "Calisthenics Level 1 · Base Full Body",
+    subtitle: "All 5 movement patterns from scratch: horizontal push, vertical push, pull, legs, and core.",
     modality: "calistenia",
     level: "principiante",
     estimatedMinutes: 35,
-    focus: "Base técnica",
+    focus: "Technical foundation",
     exercises: [
       { exerciseId: "incline-pushup", sets: 3, targetValue: 12, restSeconds: 75 },
       { exerciseId: "pike-pushup", sets: 3, targetValue: 8, restSeconds: 75 },
@@ -19,12 +19,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "gym-beg-strength",
-    name: "Gimnasio Fundamentos de Fuerza",
-    subtitle: "Los 4 patrones esenciales con cargas manejables para progresar semana a semana.",
+    name: "Gym Strength Fundamentals",
+    subtitle: "The 4 essential patterns with manageable loads to progress week over week.",
     modality: "gimnasio",
     level: "principiante",
     estimatedMinutes: 45,
-    focus: "Fuerza base",
+    focus: "Base strength",
     exercises: [
       { exerciseId: "goblet-squat", sets: 3, targetValue: 10, targetWeightKg: 14, restSeconds: 90 },
       { exerciseId: "db-bench-press", sets: 3, targetValue: 10, targetWeightKg: 12, restSeconds: 90 },
@@ -34,12 +34,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "cal-int-upper",
-    name: "Calistenia Nivel 2 · Control Corporal",
-    subtitle: "Flexión estándar, fondos, dominadas negativas, búlgaras y Tuck L-Sit.",
+    name: "Calisthenics Level 2 · Body Control",
+    subtitle: "Standard push-ups, parallel dips, negative pull-ups, split squats, and Tuck L-Sit.",
     modality: "calistenia",
     level: "intermedio",
     estimatedMinutes: 45,
-    focus: "Control total",
+    focus: "Total control",
     exercises: [
       { exerciseId: "standard-pushup", sets: 4, targetValue: 12, restSeconds: 90 },
       { exerciseId: "parallel-dips", sets: 3, targetValue: 10, restSeconds: 105 },
@@ -51,12 +51,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "gym-int-compound",
-    name: "Gimnasio Compuestos Clásicos",
-    subtitle: "Sobrecarga progresiva con barra libre en los levantamientos fundamentales.",
+    name: "Gym Classic Compounds",
+    subtitle: "Progressive overload with free barbells across the foundational lifts.",
     modality: "gimnasio",
     level: "intermedio",
     estimatedMinutes: 55,
-    focus: "Fuerza e hipertrofia",
+    focus: "Strength & hypertrophy",
     exercises: [
       { exerciseId: "barbell-squat", sets: 4, targetValue: 6, targetWeightKg: 75, restSeconds: 150 },
       { exerciseId: "barbell-bench-press", sets: 4, targetValue: 8, targetWeightKg: 60, restSeconds: 120 },
@@ -66,12 +66,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "cal-adv-skills",
-    name: "Calistenia Nivel 3 · Fuerza Bruta",
-    subtitle: "Dominadas estrictas, arqueras, pino libre, pistol asistida y L-Sit completo.",
+    name: "Calisthenics Level 3 · Raw Strength",
+    subtitle: "Strict pull-ups, pseudo planche push-ups, freestanding handstand, assisted pistol, and full L-Sit.",
     modality: "calistenia",
     level: "avanzado",
     estimatedMinutes: 55,
-    focus: "Palancas y fuerza",
+    focus: "Leverage & strength",
     exercises: [
       { exerciseId: "freestanding-handstand", sets: 4, targetValue: 20, restSeconds: 120 },
       { exerciseId: "pull-up", sets: 4, targetValue: 10, restSeconds: 120 },
@@ -82,12 +82,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "hyb-adv-power",
-    name: "Híbrido Streetlifting & Hierro",
-    subtitle: "Combina básicos pesados de gimnasio con trabajo estricto en barra.",
+    name: "Hybrid Streetlifting & Iron",
+    subtitle: "Combines heavy gym basics with strict explosive bar work.",
     modality: "hibrido",
     level: "avanzado",
     estimatedMinutes: 60,
-    focus: "Fuerza híbrida",
+    focus: "Hybrid strength",
     exercises: [
       { exerciseId: "conventional-deadlift", sets: 3, targetValue: 5, targetWeightKg: 105, restSeconds: 180 },
       { exerciseId: "explosive-pullup", sets: 4, targetValue: 6, restSeconds: 120 },
@@ -98,12 +98,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "cal-pro-elite",
-    name: "Calistenia Nivel 4 · Élite / Trucos",
-    subtitle: "Full Planche, Muscle-Up, Pistol estricta, Curl nórdico, Bandera y Dragon Flag.",
+    name: "Calisthenics Level 4 · Elite / Skills",
+    subtitle: "Full Planche, Muscle-Up, Human Flag, strict Pistol, Nordic Curl, and Dragon Flag.",
     modality: "calistenia",
     level: "pro",
     estimatedMinutes: 65,
-    focus: "Trucos de élite",
+    focus: "Elite skills",
     exercises: [
       { exerciseId: "full-planche-pushup", sets: 4, targetValue: 4, restSeconds: 180 },
       { exerciseId: "muscle-up", sets: 4, targetValue: 5, restSeconds: 150 },
@@ -115,12 +115,12 @@ export const DEFAULT_ROUTINES: Routine[] = [
   },
   {
     id: "hyb-pro-weighted",
-    name: "Pro Fuerza Lastrada Total",
-    subtitle: "Máxima fuerza relativa: dominadas y fondos con lastre junto a básicos pesados.",
+    name: "Pro Total Weighted Strength",
+    subtitle: "Peak relative strength: weighted pull-ups and dips paired with heavy compounds.",
     modality: "hibrido",
     level: "pro",
     estimatedMinutes: 65,
-    focus: "Streetlifting Pro",
+    focus: "Pro Streetlifting",
     exercises: [
       { exerciseId: "weighted-pullup", sets: 4, targetValue: 5, targetWeightKg: 20, restSeconds: 180 },
       { exerciseId: "weighted-dips", sets: 4, targetValue: 6, targetWeightKg: 25, restSeconds: 150 },

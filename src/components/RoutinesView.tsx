@@ -32,17 +32,17 @@ interface RoutinesViewProps {
 }
 
 const MODALITY_OPTIONS: Array<{ value: RoutineModality | "todas"; label: string }> = [
-  { value: "todas", label: "Todas" },
-  { value: "calistenia", label: "Calistenia" },
-  { value: "gimnasio", label: "Gimnasio" },
-  { value: "hibrido", label: "Híbrido" },
+  { value: "todas", label: "All" },
+  { value: "calistenia", label: "Calisthenics" },
+  { value: "gimnasio", label: "Gym" },
+  { value: "hibrido", label: "Hybrid" },
 ];
 
 const LEVEL_OPTIONS: Array<{ value: SkillLevel | "todos"; label: string }> = [
-  { value: "todos", label: "Todos los niveles" },
-  { value: "principiante", label: "Principiante" },
-  { value: "intermedio", label: "Intermedio" },
-  { value: "avanzado", label: "Avanzado" },
+  { value: "todos", label: "All levels" },
+  { value: "principiante", label: "Beginner" },
+  { value: "intermedio", label: "Intermediate" },
+  { value: "avanzado", label: "Advanced" },
   { value: "pro", label: "Pro" },
 ];
 
@@ -93,7 +93,7 @@ export function RoutinesView({
       (ex) =>
         ex.name.toLowerCase().includes(q) ||
         ex.primaryMuscles.some((m) => m.toLowerCase().includes(q)) ||
-        ex.discipline.includes(q)
+        (ex.discipline === "calistenia" ? "calisthenics" : "gym").includes(q)
     );
   }, [builderFilter]);
 
@@ -109,11 +109,11 @@ export function RoutinesView({
     const newRoutine: Routine = {
       id: `custom_${Date.now()}`,
       name: cleanName,
-      subtitle: "Rutina personalizada creada para tu progresión actual.",
+      subtitle: "Custom routine tailored to your current progression.",
       modality: draftModality,
       level: draftLevel,
       estimatedMinutes: Math.max(20, selectedIds.length * 10),
-      focus: "Personalizada",
+      focus: "Custom",
       isCustom: true,
       exercises: selectedIds.map((id) => {
         const ex = EXERCISE_MAP[id];
@@ -138,14 +138,14 @@ export function RoutinesView({
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl space-y-1.5">
             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Progresión estructurada · Calistenia y Gimnasio
+              Structured progression · Calisthenics & Gym
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
-              Rutinas de Principiante a Pro
+              Routines from Beginner to Pro
             </h1>
             <p className="text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-              Sesiones listas para entrenar hoy según tu nivel. Cada rutina selecciona los
-              ejercicios clave del catálogo para que no tengas que planear desde cero.
+              Ready-to-train sessions matched to your level. Each routine pulls the key
+              exercises from the catalog so you never have to plan from scratch.
             </p>
           </div>
           <button
@@ -154,42 +154,42 @@ export function RoutinesView({
             className="flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 whitespace-nowrap shrink-0 md:self-auto dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-100 dark:hover:bg-[#1A1E26]"
           >
             <Plus className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-            <span>Crear rutina</span>
+            <span>Create routine</span>
           </button>
         </div>
 
         {/* Full-width 4-column KPI strip */}
         <div className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#13161C]">
           <div className="p-4 sm:px-5 sm:py-4">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">Tu nivel actual</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Current level</p>
             <p className="font-display mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
               {LEVEL_META[userLevel].label}
             </p>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{LEVEL_META[userLevel].short}</p>
           </div>
           <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 sm:py-4 dark:border-zinc-800">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">Esta semana</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">This week</p>
             <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
               {sessionsThisWeek}
             </p>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              {sessionsThisWeek === 1 ? "sesión completada" : "sesiones completadas"}
+              {sessionsThisWeek === 1 ? "completed session" : "completed sessions"}
             </p>
           </div>
           <div className="p-4 sm:px-5 sm:py-4">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">Racha activa</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Active streak</p>
             <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
-              {streakDays} {streakDays === 1 ? "día" : "días"}
+              {streakDays} {streakDays === 1 ? "day" : "days"}
             </p>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Constancia continua</p>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Consecutive training</p>
           </div>
           <div className="border-l border-zinc-200 p-4 sm:border-l-0 sm:px-5 sm:py-4 dark:border-zinc-800">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">Ejercicios dominados</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastered exercises</p>
             <p className="font-mono-num mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">
               {masteredCount}
               <span className="text-sm font-normal text-zinc-400 dark:text-zinc-500"> / {totalExercises}</span>
             </p>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Criterio técnico cumplido</p>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Technical criteria met</p>
           </div>
         </div>
 
@@ -197,16 +197,15 @@ export function RoutinesView({
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:px-6 dark:border-zinc-800 dark:bg-[#13161C]">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
-              ¿Por qué cada rutina solo incluye 4 a 6 ejercicios?
+              Why does each routine only include 4 to 6 exercises?
             </h2>
             <p className="max-w-3xl text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
-              Una <span className="font-semibold text-zinc-900 dark:text-zinc-100">Rutina</span> es una sesión
-              práctica lista para completar en 35–65 min. El mapa completo con los{" "}
+              A <span className="font-semibold text-zinc-900 dark:text-zinc-100">Routine</span> is a focused
+              session built to finish in 35–65 min. The full map with all{" "}
               <span className="font-mono-num font-semibold text-zinc-900 dark:text-zinc-100">{totalExercises}</span>{" "}
-              ejercicios y todas las progresiones (de Base a Élite) vive en{" "}
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100">Catálogo</span>; además puedes
-              combinar cualquiera usando «Crear rutina» o intercambiar de nivel en medio de la
-              sesión.
+              exercises and progressions (Base to Elite) lives in{" "}
+              <span className="font-semibold text-zinc-900 dark:text-zinc-100">Catalog</span>; you can also
+              combine any movements using “Create routine” or swap difficulty mid-workout.
             </p>
           </div>
           <button
@@ -215,7 +214,7 @@ export function RoutinesView({
             className="flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl border border-zinc-300 bg-[#F6F7F9] px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:border-orange-500/60 hover:bg-white hover:text-orange-700 whitespace-nowrap shrink-0 sm:self-center dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:hover:border-orange-500/60 dark:hover:bg-[#232833] dark:hover:text-orange-400"
           >
             <BookOpen className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-            <span>Ver los {totalExercises} ejercicios</span>
+            <span>Browse all {totalExercises} exercises</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -226,12 +225,12 @@ export function RoutinesView({
         <section className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-950 p-5 text-white sm:flex-row sm:items-center sm:px-6 dark:border-orange-500/30 dark:bg-[#171B22]">
           <div className="space-y-1">
             <p className="text-xs font-medium text-orange-400">
-              Entrenamiento en curso ·{" "}
+              Workout in progress ·{" "}
               {activeWorkout.exercises.reduce(
                 (acc, ex) => acc + ex.sets.filter((s) => s.completed).length,
                 0
               )}{" "}
-              series registradas
+              sets logged
             </p>
             <h2 className="font-display text-2xl font-bold tracking-tight">
               {activeWorkout.routineName}
@@ -242,7 +241,7 @@ export function RoutinesView({
             onClick={onResumeWorkout}
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500 whitespace-nowrap shrink-0"
           >
-            <span>Continuar entrenamiento</span>
+            <span>Resume workout</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </section>
@@ -295,10 +294,10 @@ export function RoutinesView({
       {filteredRoutines.length === 0 ? (
         <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-[#13161C]">
           <p className="text-base font-semibold text-zinc-900 dark:text-white">
-            No hay rutinas con ese filtro combinado
+            No routines match this filter combination
           </p>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Prueba otra combinación o crea tu propia rutina personalizada.
+            Try a different filter or build your own custom routine.
           </p>
           <button
             type="button"
@@ -308,7 +307,7 @@ export function RoutinesView({
             }}
             className="mt-4 min-h-[44px] rounded-xl bg-zinc-950 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
-            Mostrar todas las rutinas
+            Show all routines
           </button>
         </div>
       ) : (
@@ -350,16 +349,16 @@ export function RoutinesView({
                           <span aria-hidden="true">·</span>
                           <span>
                             {routine.modality === "calistenia"
-                              ? "Calistenia"
+                              ? "Calisthenics"
                               : routine.modality === "gimnasio"
-                                ? "Gimnasio"
-                                : "Híbrido"}
+                                ? "Gym"
+                                : "Hybrid"}
                           </span>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono-num">{routine.estimatedMinutes} min</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono-num">
-                            {routine.exercises.length} ejercicios
+                            {routine.exercises.length} exercises
                           </span>
                         </div>
                         <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
@@ -373,7 +372,7 @@ export function RoutinesView({
                           type="button"
                           onClick={() => onDeleteCustomRoutine(routine.id)}
                           className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-zinc-400 hover:bg-red-50 hover:text-red-600 dark:text-zinc-500 dark:hover:bg-red-950/50 dark:hover:text-red-400"
-                          aria-label={`Eliminar rutina ${routine.name}`}
+                          aria-label={`Delete routine ${routine.name}`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -416,7 +415,7 @@ export function RoutinesView({
                     className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 whitespace-nowrap dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                   >
                     <Play className="h-4 w-4" />
-                    <span>Empezar rutina</span>
+                    <span>Start routine</span>
                   </button>
                 </div>
               </article>
@@ -441,13 +440,13 @@ export function RoutinesView({
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-zinc-200 sm:hidden dark:bg-zinc-700" />
             <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
               <h2 id="builder-title" className="font-display text-2xl font-bold text-zinc-950 dark:text-white">
-                Crear rutina personalizada
+                Create custom routine
               </h2>
               <button
                 type="button"
                 onClick={() => setShowBuilder(false)}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-                aria-label="Cerrar creador"
+                aria-label="Close builder"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -456,40 +455,40 @@ export function RoutinesView({
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  Nombre de la rutina
+                  Routine name
                 </label>
                 <input
                   type="text"
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
-                  placeholder="Ej: Mi sesión de tirón y core"
+                  placeholder="e.g. Pull & Core Session"
                   className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:placeholder:text-zinc-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Modalidad</label>
+                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Modality</label>
                   <select
                     value={draftModality}
                     onChange={(e) => setDraftModality(e.target.value as RoutineModality)}
                     className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100"
                   >
-                    <option value="calistenia">Calistenia</option>
-                    <option value="gimnasio">Gimnasio</option>
-                    <option value="hibrido">Híbrido</option>
+                    <option value="calistenia">Calisthenics</option>
+                    <option value="gimnasio">Gym</option>
+                    <option value="hibrido">Hybrid</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Nivel</label>
+                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Level</label>
                   <select
                     value={draftLevel}
                     onChange={(e) => setDraftLevel(e.target.value as SkillLevel)}
                     className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100"
                   >
-                    <option value="principiante">Principiante</option>
-                    <option value="intermedio">Intermedio</option>
-                    <option value="avanzado">Avanzado</option>
+                    <option value="principiante">Beginner</option>
+                    <option value="intermedio">Intermediate</option>
+                    <option value="avanzado">Advanced</option>
                     <option value="pro">Pro</option>
                   </select>
                 </div>
@@ -498,14 +497,14 @@ export function RoutinesView({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                    Ejercicios ({selectedIds.length} seleccionados)
+                    Exercises ({selectedIds.length} selected)
                   </label>
                 </div>
                 <input
                   type="text"
                   value={builderFilter}
                   onChange={(e) => setBuilderFilter(e.target.value)}
-                  placeholder="Filtrar ejercicios por nombre o músculo..."
+                  placeholder="Filter exercises by name or muscle..."
                   className="min-h-[40px] w-full rounded-xl border border-zinc-200 bg-white px-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:placeholder:text-zinc-500"
                 />
                 <div className="max-h-60 divide-y divide-zinc-100 overflow-y-auto rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
@@ -525,7 +524,7 @@ export function RoutinesView({
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{ex.name}</p>
                           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            {ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"} ·{" "}
+                            {ex.discipline === "calistenia" ? "Calisthenics" : "Gym"} ·{" "}
                             {LEVEL_META[ex.level].label}
                           </p>
                         </div>
@@ -534,7 +533,7 @@ export function RoutinesView({
                             checked ? "text-orange-700 dark:text-orange-400" : "text-zinc-400 dark:text-zinc-500"
                           }`}
                         >
-                          {checked ? "Incluido" : "Añadir"}
+                          {checked ? "Added" : "Add"}
                         </span>
                       </button>
                     );
@@ -549,7 +548,7 @@ export function RoutinesView({
                 onClick={() => setShowBuilder(false)}
                 className="min-h-[44px] rounded-xl px-4 text-sm font-semibold text-zinc-700 hover:bg-zinc-200/70 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
-                Cancelar
+                Cancel
               </button>
               <button
                 type="button"
@@ -557,7 +556,7 @@ export function RoutinesView({
                 onClick={handleSaveCustomRoutine}
                 className="min-h-[44px] rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-40 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
-                Guardar rutina
+                Save routine
               </button>
             </div>
           </div>

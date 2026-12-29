@@ -26,18 +26,18 @@ type PromptStyleKey = "atlas" | "sequence" | "editorial";
 const STYLE_PRESETS: Array<{ key: PromptStyleKey; label: string; description: string }> = [
   {
     key: "atlas",
-    label: "Manual atlético",
-    description: "Coincide exactamente con el estilo limpio de la app",
+    label: "Athletic Manual",
+    description: "Matches the clean editorial illustration style of the app",
   },
   {
     key: "sequence",
-    label: "Secuencia inicio / fin",
-    description: "Dos cuadros lado a lado mostrando inicio y punto final",
+    label: "Start / Finish",
+    description: "Two panels side by side showing start and peak positions",
   },
   {
     key: "editorial",
-    label: "Foto de estudio",
-    description: "Fotografía deportiva realista con luz natural controlada",
+    label: "Studio Photo",
+    description: "Realistic sports photography with controlled natural lighting",
   },
 ];
 
@@ -47,9 +47,9 @@ function buildStyledPrompt(exercise: Exercise, style: PromptStyleKey): string {
     return exercise.nanoBananaPrompt;
   }
   if (style === "sequence") {
-    return `Clean side-by-side two-panel horizontal training guide (4:3 aspect ratio) showing the start position on the left and the peak contraction finish position on the right for ${exercise.englishName} (${exercise.name}). Minimalist editorial athletic illustration on a uniform light cool-gray studio background (#F2F4F7), matte charcoal sportswear, subtle burnt-orange (#EA580C) anatomical emphasis on ${muscles}, crisp consistent body proportions across both frames, zero text, zero arrows, zero labels, zero watermarks.`;
+    return `Clean side-by-side two-panel horizontal training guide (4:3 aspect ratio) showing the start position on the left and the peak contraction finish position on the right for ${exercise.englishName}. Minimalist editorial athletic illustration on a uniform light cool-gray studio background (#F2F4F7), matte charcoal sportswear, subtle burnt-orange (#EA580C) anatomical emphasis on ${muscles}, crisp consistent body proportions across both frames, zero text, zero arrows, zero labels, zero watermarks.`;
   }
-  return `High-contrast editorial sports studio photograph of a fit athlete performing ${exercise.englishName} (${exercise.name}) with textbook biomechanics and strict form, wearing matte charcoal athletic apparel on a clean light architectural concrete studio background (#F2F4F7), diffused natural side lighting, crisp 50mm lens depth of field, focus on ${muscles} engagement, zero text, zero logos, zero watermarks.`;
+  return `High-contrast editorial sports studio photograph of a fit athlete performing ${exercise.englishName} with textbook biomechanics and strict form, wearing matte charcoal athletic apparel on a clean light architectural concrete studio background (#F2F4F7), diffused natural side lighting, crisp 50mm lens depth of field, focus on ${muscles} engagement, zero text, zero logos, zero watermarks.`;
 }
 
 export function ImagePromptModal({
@@ -119,7 +119,6 @@ export function ImagePromptModal({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback textarea selection
       const ta = document.createElement("textarea");
       ta.value = activePrompt;
       document.body.appendChild(ta);
@@ -141,7 +140,7 @@ export function ImagePromptModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          exerciseName: `${exercise.name} (${exercise.englishName})`,
+          exerciseName: exercise.name,
           discipline: exercise.discipline,
           muscles: exercise.primaryMuscles,
           basePrompt: buildStyledPrompt(exercise, styleKey),
@@ -151,12 +150,12 @@ export function ImagePromptModal({
       });
       const data = (await res.json()) as { prompt?: string; error?: string };
       if (!res.ok || !data.prompt) {
-        throw new Error(data.error || "No se pudo adaptar el prompt.");
+        throw new Error(data.error || "Could not adapt the prompt.");
       }
       setAiAdaptedPrompt(data.prompt);
     } catch (err: unknown) {
       setAdaptError(
-        err instanceof Error ? err.message : "Error de conexión con la API gratuita."
+        err instanceof Error ? err.message : "Connection error with the Gemini API."
       );
     } finally {
       setAdapting(false);
@@ -172,7 +171,7 @@ export function ImagePromptModal({
       await onSaveCustomImage(exercise.id, compressed);
     } catch (err: unknown) {
       setUploadError(
-        err instanceof Error ? err.message : "No se pudo guardar la imagen."
+        err instanceof Error ? err.message : "Could not save the image."
       );
     } finally {
       setUploading(false);
@@ -198,8 +197,8 @@ export function ImagePromptModal({
         <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 sm:px-6 dark:border-zinc-800">
           <div className="min-w-0">
             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Prompt para Nano Banana · {LEVEL_META[exercise.level].label} ·{" "}
-              {exercise.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}
+              Nano Banana Prompt · {LEVEL_META[exercise.level].label} ·{" "}
+              {exercise.discipline === "calistenia" ? "Calisthenics" : "Gym"}
             </p>
             <h2
               id="prompt-modal-title"
@@ -212,7 +211,7 @@ export function ImagePromptModal({
             type="button"
             onClick={onClose}
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-            aria-label="Cerrar ventana"
+            aria-label="Close modal"
           >
             <X className="h-5 w-5" />
           </button>
@@ -233,11 +232,11 @@ export function ImagePromptModal({
             <div className="flex flex-col justify-between gap-3 rounded-xl border border-zinc-200 bg-[#F6F7F9] p-4 sm:col-span-6 dark:border-zinc-800 dark:bg-[#1A1E26]">
               <div>
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                  Colocar tu imagen generada
+                  Upload your generated image
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  Copia el prompt de abajo, genera la imagen en Nano Banana y súbela aquí
-                  (o pégala directamente con <span className="font-mono-num font-semibold text-zinc-900 dark:text-zinc-100">Ctrl+V</span>). Se guarda en tu navegador.
+                  Copy the prompt below, generate the image in Nano Banana, and upload it here
+                  (or paste directly with <span className="font-mono-num font-semibold text-zinc-900 dark:text-zinc-100">Ctrl+V</span>). Stored locally in your browser.
                 </p>
               </div>
 
@@ -266,7 +265,7 @@ export function ImagePromptModal({
                   ) : (
                     <Upload className="h-4 w-4" />
                   )}
-                  <span>{uploading ? "Guardando..." : "Subir imagen (PNG/WebP)"}</span>
+                  <span>{uploading ? "Saving..." : "Upload image (PNG/WebP)"}</span>
                 </button>
 
                 {customImage && (
@@ -276,7 +275,7 @@ export function ImagePromptModal({
                     className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 whitespace-nowrap dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Restaurar ilustración base</span>
+                    <span>Restore default illustration</span>
                   </button>
                 )}
 
@@ -291,10 +290,10 @@ export function ImagePromptModal({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-semibold text-zinc-900 dark:text-white">
-                Estilo del prompt para Nano Banana
+                Nano Banana prompt style
               </span>
               <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                Relación recomendada: 4:3
+                Recommended aspect ratio: 4:3
               </span>
             </div>
 
@@ -330,7 +329,7 @@ export function ImagePromptModal({
                 htmlFor="nano-banana-prompt-box"
                 className="text-sm font-semibold text-zinc-900 dark:text-white"
               >
-                Prompt listo para copiar
+                Ready-to-copy prompt
               </label>
               {aiAdaptedPrompt && (
                 <button
@@ -338,7 +337,7 @@ export function ImagePromptModal({
                   onClick={() => setAiAdaptedPrompt(null)}
                   className="text-xs font-medium text-orange-700 hover:underline dark:text-orange-400"
                 >
-                  Volver al prompt base
+                  Reset to base prompt
                 </button>
               )}
             </div>
@@ -360,7 +359,7 @@ export function ImagePromptModal({
                 className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500 whitespace-nowrap"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                <span>{copied ? "Prompt copiado al portapapeles" : "Copiar prompt"}</span>
+                <span>{copied ? "Prompt copied to clipboard" : "Copy prompt"}</span>
               </button>
             </div>
           </div>
@@ -369,9 +368,9 @@ export function ImagePromptModal({
           <div className="space-y-2.5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold text-zinc-900 dark:text-white">
-                Personalizar prompt con API gratuita
+                Customize prompt with Gemini API
               </span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">Opcional</span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">Optional</span>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
@@ -383,7 +382,7 @@ export function ImagePromptModal({
                     void handleAdaptWithFreeAi();
                   }
                 }}
-                placeholder="Ej: atleta mujer, vista lateral estricta, fondo gris oscuro..."
+                placeholder="e.g. female athlete, strict side view, dark gray studio..."
                 className="min-h-[44px] flex-1 rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-700 dark:bg-[#1A1E26] dark:text-zinc-100 dark:placeholder:text-zinc-500"
               />
               <button
@@ -397,7 +396,7 @@ export function ImagePromptModal({
                 ) : (
                   <Sparkles className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                 )}
-                <span>{adapting ? "Adaptando..." : "Adaptar prompt"}</span>
+                <span>{adapting ? "Adapting..." : "Adapt prompt"}</span>
               </button>
             </div>
             {adaptError && (
@@ -410,14 +409,14 @@ export function ImagePromptModal({
         <div className="flex items-center justify-between border-t border-zinc-200 bg-[#F6F7F9] px-5 py-3 text-xs text-zinc-500 sm:px-6 dark:border-zinc-800 dark:bg-[#181C24] dark:text-zinc-400">
           <span className="flex items-center gap-1.5">
             <ImagePlus className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
-            <span>Las imágenes subidas se guardan localmente en este dispositivo.</span>
+            <span>Uploaded images are stored locally on this device.</span>
           </span>
           <button
             type="button"
             onClick={onClose}
             className="min-h-[36px] rounded-lg px-3 font-semibold text-zinc-700 hover:bg-zinc-200/70 hover:text-zinc-950 whitespace-nowrap shrink-0 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
           >
-            Listo
+            Done
           </button>
         </div>
       </div>

@@ -63,7 +63,7 @@ export function ExerciseDetailModal({
         <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 sm:px-6 dark:border-zinc-800">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <span>{exercise.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}</span>
+              <span>{exercise.discipline === "calistenia" ? "Calisthenics" : "Gym"}</span>
               <span aria-hidden="true">·</span>
               <span>{LEVEL_META[exercise.level].label}</span>
               <span aria-hidden="true">·</span>
@@ -73,7 +73,7 @@ export function ExerciseDetailModal({
                   <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Dominado
+                    Mastered
                   </span>
                 </>
               )}
@@ -89,7 +89,7 @@ export function ExerciseDetailModal({
             type="button"
             onClick={onClose}
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-            aria-label="Cerrar detalle"
+            aria-label="Close detail"
           >
             <X className="h-5 w-5" />
           </button>
@@ -108,36 +108,36 @@ export function ExerciseDetailModal({
           {/* Core Specs & Mastery */}
           <div className="grid grid-cols-2 gap-4 border-y border-zinc-200 py-4 sm:grid-cols-3 dark:border-zinc-800">
             <div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Meta para dominar</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastery goal</p>
               <p className="font-mono-num mt-1 text-sm font-semibold text-zinc-950 dark:text-white">
                 {exercise.mastery.label}
               </p>
             </div>
             <div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Equipamiento</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Equipment</p>
               <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-200">{exercise.equipment}</p>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Tu mejor marca</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Personal best</p>
               <p className="font-mono-num mt-1 text-sm font-semibold text-zinc-950 dark:text-white">
                 {stat
                   ? exercise.measurement === "weight_reps"
                     ? `${stat.bestWeightKg} kg × ${stat.bestValue} reps`
                     : `${stat.bestValue} ${unitLabel}`
-                  : "Sin registrar"}
+                  : "Not logged yet"}
               </p>
             </div>
           </div>
 
           {/* Muscles */}
           <div className="space-y-1">
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Músculos involucrados</p>
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Muscles worked</p>
             <p className="text-sm text-zinc-900 dark:text-zinc-100">
               <span className="font-semibold">{exercise.primaryMuscles.join(", ")}</span>
               {exercise.secondaryMuscles.length > 0 && (
                 <span className="text-zinc-500 dark:text-zinc-400">
                   {" "}
-                  · Secundarios: {exercise.secondaryMuscles.join(", ")}
+                  · Secondary: {exercise.secondaryMuscles.join(", ")}
                 </span>
               )}
             </p>
@@ -145,7 +145,7 @@ export function ExerciseDetailModal({
 
           {/* Technique cues */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">Claves de técnica</h3>
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">Technique cues</h3>
             <ol className="space-y-2.5">
               {exercise.cues.map((cue, idx) => (
                 <li key={idx} className="flex gap-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -157,7 +157,7 @@ export function ExerciseDetailModal({
               ))}
             </ol>
             <div className="rounded-xl border border-zinc-200 bg-[#F6F7F9] px-4 py-3 text-xs leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-[#1A1E26] dark:text-zinc-300">
-              <span className="font-semibold text-zinc-950 dark:text-white">Error común a evitar: </span>
+              <span className="font-semibold text-zinc-950 dark:text-white">Common mistake to avoid: </span>
               {exercise.commonMistake}
             </div>
           </div>
@@ -167,10 +167,10 @@ export function ExerciseDetailModal({
             <div className="grid grid-cols-1 gap-4 border-t border-zinc-200 pt-5 sm:grid-cols-2 dark:border-zinc-800">
               <div>
                 <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Paso previo recomendado
+                  Recommended prerequisite
                 </p>
                 {prereqs.length === 0 ? (
-                  <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">Ejercicio base de inicio</p>
+                  <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">Foundational starting exercise</p>
                 ) : (
                   <div className="mt-2 space-y-1.5">
                     {prereqs.map((pre) => (
@@ -195,11 +195,11 @@ export function ExerciseDetailModal({
 
               <div>
                 <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Siguiente progresión que desbloquea
+                  Next progression unlocked
                 </p>
                 {unlocks.length === 0 ? (
                   <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
-                    Nivel cumbre de esta ruta
+                    Peak skill of this track
                   </p>
                 ) : (
                   <div className="mt-2 space-y-1.5">
@@ -232,7 +232,7 @@ export function ExerciseDetailModal({
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 whitespace-nowrap dark:border-zinc-700 dark:bg-[#13161C] dark:text-zinc-100 dark:hover:bg-[#1A1E26]"
           >
             <Sparkles className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-            <span>Prompt / Imagen</span>
+            <span>Prompt / Image</span>
           </button>
           <button
             type="button"
@@ -244,7 +244,7 @@ export function ExerciseDetailModal({
           >
             <Play className="h-4 w-4" />
             <span>
-              {hasActiveWorkout ? "Añadir a la sesión activa" : "Entrenar este ejercicio"}
+              {hasActiveWorkout ? "Add to active session" : "Train this exercise"}
             </span>
           </button>
         </div>

@@ -81,16 +81,16 @@ export function CatalogView({
       <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl space-y-1.5">
           <p className="font-mono-num text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            Atlas completo · {illustratedCount} / {EXERCISES.length} con ilustración única Nano Banana · {pendingCount} con guía visual de su patrón
+            Full atlas · {illustratedCount} / {EXERCISES.length} unique Nano Banana illustrations · {pendingCount} with shared pattern reference
           </p>
           <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
-            Mapa de Progresiones y Catálogo
+            Progression Map & Catalog
           </h1>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            En calistenia progresas cambiando palanca y dificultad: explora las 4 etapas
-            (Base → Control → Fuerza bruta → Élite). Todos los ejercicios incluyen
-            ilustración de estudio y botón{" "}
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100">Prompt</span> para personalizarla.
+            In calisthenics you progress by changing leverage and difficulty: explore all 4 stages
+            (Base → Control → Raw Strength → Elite). Every exercise includes a studio
+            illustration and a{" "}
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">Prompt</span> button to customize it.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export function CatalogView({
                 : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
             }`}
           >
-            Mapa de progresiones
+            Progression map
           </button>
           <button
             type="button"
@@ -116,7 +116,7 @@ export function CatalogView({
                 : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
             }`}
           >
-            Cuadrícula visual
+            Visual grid
           </button>
         </div>
       </section>
@@ -130,7 +130,7 @@ export function CatalogView({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar ejercicio, truco o músculo (ej. planche, bandera, dominada, nórdico)..."
+              placeholder="Search exercise, skill, or muscle (e.g. planche, human flag, pull-up, nordic)..."
               className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white pr-4 pl-10 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none dark:border-zinc-800 dark:bg-[#13161C] dark:text-zinc-100 dark:placeholder:text-zinc-500"
             />
           </div>
@@ -148,7 +148,7 @@ export function CatalogView({
                       : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                   }`}
                 >
-                  {item === "todas" ? "Todo" : item === "calistenia" ? "Calistenia" : "Gimnasio"}
+                  {item === "todas" ? "All" : item === "calistenia" ? "Calisthenics" : "Gym"}
                 </button>
               ))}
             </div>
@@ -157,10 +157,10 @@ export function CatalogView({
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as SkillLevel | "todos")}
-                aria-label="Filtrar por nivel"
+                aria-label="Filter by level"
                 className="min-h-[44px] rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-[#13161C] dark:text-zinc-200"
               >
-                <option value="todos">Todos los niveles</option>
+                <option value="todos">All levels</option>
                 {LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
                     {LEVEL_META[lvl].label} ({LEVEL_META[lvl].tag})
@@ -172,10 +172,10 @@ export function CatalogView({
             <select
               value={track}
               onChange={(e) => setTrack(e.target.value as MovementTrack | "todos")}
-              aria-label="Filtrar por patrón de movimiento"
+              aria-label="Filter by movement pattern"
               className="min-h-[44px] rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-[#13161C] dark:text-zinc-200"
             >
-              <option value="todos">Los 5 patrones</option>
+              <option value="todos">All 5 patterns</option>
               {TRACKS.map((t) => (
                 <option key={t} value={t}>
                   {TRACK_META[t].label}
@@ -186,9 +186,9 @@ export function CatalogView({
             <div className="flex items-center gap-1 rounded-xl bg-zinc-200/70 p-1 dark:bg-[#1A1E26]">
               {(
                 [
-                  { id: "todas", label: "Todas" },
-                  { id: "ilustradas", label: `Arte único (${illustratedCount})` },
-                  { id: "pendientes", label: `Con referencia (${pendingCount})` },
+                  { id: "todas", label: "All" },
+                  { id: "ilustradas", label: `Unique art (${illustratedCount})` },
+                  { id: "pendientes", label: `Shared ref (${pendingCount})` },
                 ] as const
               ).map((opt) => (
                 <button
@@ -214,14 +214,14 @@ export function CatalogView({
         filtered.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-[#13161C]">
             <p className="text-base font-semibold text-zinc-900 dark:text-white">
-              No encontramos ejercicios con esa búsqueda
+              No exercises match your search
             </p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-3 min-h-[44px] rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
-              Limpiar filtros
+              Clear filters
             </button>
           </div>
         ) : (
@@ -255,7 +255,7 @@ export function CatalogView({
                         <span aria-hidden="true">·</span>
                         <span>{TRACK_META[ex.track].label}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}</span>
+                        <span>{ex.discipline === "calistenia" ? "Calisthenics" : "Gym"}</span>
                       </div>
 
                       <button
@@ -269,12 +269,12 @@ export function CatalogView({
                       </button>
 
                       <p className="font-mono-num mt-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                        Meta: {ex.mastery.label}
+                        Goal: {ex.mastery.label}
                       </p>
 
                       {nextStep && (
                         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                          Siguiente: <span className="font-medium text-zinc-700 dark:text-zinc-200">{nextStep.name}</span>
+                          Next: <span className="font-medium text-zinc-700 dark:text-zinc-200">{nextStep.name}</span>
                         </p>
                       )}
                     </div>
@@ -292,10 +292,10 @@ export function CatalogView({
                         {stat?.mastered && <CheckCircle2 className="h-3.5 w-3.5" />}
                         <span>
                           {stat?.mastered
-                            ? "Dominado"
+                            ? "Mastered"
                             : stat
-                              ? "En progreso"
-                              : "Sin registrar"}
+                              ? "In progress"
+                              : "Not logged"}
                         </span>
                       </span>
 
@@ -313,7 +313,7 @@ export function CatalogView({
                           onClick={() => onOpenExerciseDetail(ex)}
                           className="inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 whitespace-nowrap dark:text-zinc-200 dark:hover:bg-zinc-800"
                         >
-                          <span>Técnica</span>
+                          <span>Technique</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -327,14 +327,14 @@ export function CatalogView({
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center dark:border-zinc-800 dark:bg-[#13161C]">
           <p className="text-base font-semibold text-zinc-900 dark:text-white">
-            No hay ejercicios que coincidan con estos filtros
+            No exercises match these filters
           </p>
           <button
             type="button"
             onClick={resetFilters}
             className="mt-3 min-h-[44px] rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
-            Limpiar filtros
+            Clear filters
           </button>
         </div>
       ) : (
@@ -359,7 +359,7 @@ export function CatalogView({
                     </p>
                   </div>
                   <span className="font-mono-num text-xs text-zinc-500 dark:text-zinc-400">
-                    {trackExercises.length} progresiones
+                    {trackExercises.length} progressions
                   </span>
                 </div>
 
@@ -379,7 +379,7 @@ export function CatalogView({
 
                         {items.length === 0 ? (
                           <p className="py-2 text-xs text-zinc-400 dark:text-zinc-500">
-                            Sin ejercicios en este filtro
+                            No exercises in this filter
                           </p>
                         ) : (
                           <div className="space-y-2.5">
@@ -417,7 +417,7 @@ export function CatalogView({
                                     <div className="min-w-0 flex-1 space-y-1">
                                       <div className="flex items-center justify-between gap-1.5">
                                         <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                                          {ex.discipline === "calistenia" ? "Calistenia" : "Gimnasio"}
+                                          {ex.discipline === "calistenia" ? "Calisthenics" : "Gym"}
                                         </span>
                                         <span
                                           className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold ${
@@ -430,10 +430,10 @@ export function CatalogView({
                                         >
                                           {stat?.mastered && <CheckCircle2 className="h-3 w-3" />}
                                           {stat?.mastered
-                                            ? "Dominado"
+                                            ? "Mastered"
                                             : prereqsMet
-                                              ? "Disponible"
-                                              : "Meta futura"}
+                                              ? "Available"
+                                              : "Future goal"}
                                         </span>
                                       </div>
                                       <p className="text-sm font-semibold leading-snug text-zinc-950 dark:text-zinc-100">
@@ -452,14 +452,14 @@ export function CatalogView({
                                       className="inline-flex min-h-[32px] items-center gap-1 text-[11px] font-semibold text-orange-700 hover:underline dark:text-orange-400"
                                     >
                                       <Sparkles className="h-3 w-3" />
-                                      <span>{thumb ? "Ver prompt / editar" : "Prompt imagen"}</span>
+                                      <span>{thumb ? "View prompt / edit" : "Image prompt"}</span>
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => onOpenExerciseDetail(ex)}
                                       className="inline-flex min-h-[32px] items-center gap-0.5 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                                     >
-                                      <span>Detalle</span>
+                                      <span>Detail</span>
                                       <ArrowRight className="h-3 w-3" />
                                     </button>
                                   </div>
