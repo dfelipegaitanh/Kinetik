@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kinetik icon">
+  <rect width="128" height="128" rx="28" fill="#0B0D11" />
+  <!-- Left vertical stem -->
+  <rect x="28" y="24" width="16" height="80" fill="#F4F4F5" />
+  <!-- Lower diagonal leg (flush with x=100, y=104) -->
+  <polygon points="58,84 69,73 100,104 78,104" fill="#F4F4F5" />
+  <!-- Kinetic upward progression arrow (flush with y=24, x=100) -->
+  <polygon points="49,63 74,38 58,38 72,24 100,24 100,52 86,66 86,50 49,87" fill="#EA580C" />
+</svg>
